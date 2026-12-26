@@ -6,7 +6,11 @@
 
 Записи хранятся только на устройстве, на сервер ничего не отправляется.
 
+## Расчёт для врача
+Открывается тумблером «Я врач» в настройках или ссылкой с `#doctor`. Пять шагов: физическое развитие (z-score по таблицам ВОЗ), FSS, qSOFA по возрасту, питание, итог 0–12 и сравнение через 72 часа. Имя ребёнка не спрашивается.
+
 ## Источники
+Z-score: таблицы ВОЗ Child Growth Standards (0–5 лет) и Growth Reference 2007 (5–19 лет) из программ [anthro](https://github.com/WorldHealthOrganization/anthro) и [anthroplus](https://github.com/WorldHealthOrganization/anthroplus).
 Калорийность: USDA SR Legacy в наборе [TempoLife](https://www.npmjs.com/package/tempo-food-db) (CC BY 4.0). Блюда посчитаны по типовым раскладкам. Шрифт Nunito: лицензия OFL, файл `fonts/OFL.txt`. Источники формул указаны в самом приложении.
 
 ## Обновление
