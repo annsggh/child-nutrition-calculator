@@ -57,6 +57,9 @@ nav button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--c
 @media(max-width:359px){.peek{display:none}.peek+i.pl{margin-left:auto}}
 .duo{display:flex;justify-content:center;align-items:flex-end;background:var(--sky);border-radius:24px;overflow:hidden;margin-bottom:14px;padding-top:10px}.duo img{height:118px;width:auto;display:block}
 .dh{display:flex;align-items:center;justify-content:space-between;gap:10px}.dh h2{margin:0}.dh span{display:flex;flex:none}.dh img{width:52px;height:52px}
+.day,.kid{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-bottom:8px}.day strong{font-size:17px;font-weight:800}.day button{padding-inline:13px}.day button,.kid button{border-color:var(--act)}.kid{background:var(--warn);border-radius:20px;padding:12px 16px;margin-bottom:12px}.kid p{margin:0;flex:1 1 200px}
+#ask{height:fit-content;margin:auto;border-radius:30px;width:min(94vw,460px);padding:20px 18px}#ask div{display:grid;gap:10px;margin-top:16px}#ask button{min-height:56px;border-radius:20px;font-size:18px}
+.sw{appearance:none;width:56px!important;height:32px!important;border-radius:16px!important;border:0;background:var(--dim);padding:0;position:relative;transition:background .2s}.sw::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}.sw:checked{background:light-dark(#1b7f4d,#2fa56a)}.sw:checked::after{left:28px}footer details{margin-bottom:8px}footer .ck{font-size:17px;color:var(--ink)}
 .body{padding:18px max(16px,3vw) 24px}
 .meal{background:var(--card);border-radius:26px;margin-bottom:12px;padding:10px;box-shadow:0 2px 0 var(--line)}
 .mh{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:0;text-align:left;min-height:58px;border-radius:18px}
@@ -121,7 +124,7 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 </style>
 </head><body>
 <header><div class="w top"><h1>Калькулятор питания ребёнка</h1>
-<nav role="tablist"><button role="tab" id="t-mama">Дневник</button><button role="tab" id="t-vrach">Врачу</button></nav><span id="inst" hidden><button id="ib">Установить</button></span></div></header>
+<nav role="tablist" id="nav" hidden><button role="tab" id="t-mama">Дневник</button><button role="tab" id="t-vrach">Врачу</button></nav><span id="inst" hidden><button id="ib">Установить</button></span></div></header>
 <div class="w" style="background:var(--sky);max-width:none"><p class="warn" id="upd" hidden>Вышла новая версия расчёта. <button id="ub" style="margin-left:8px">Обновить</button></p>
 <p id="ih" class="warn" hidden></p></div>
 <main id="mama"><section class="hero"><div class="pin"><div style="position:relative"><svg class="scene" viewBox="0 0 400 300" role="group" aria-label="Лисичка и лисёнок в очках сидят за столом">
@@ -130,15 +133,16 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 <g pointer-events="none"><path d="M0 258h400v42H0z" fill="var(--sun)"/><path d="M0 254h400v12q-10 14-20 0t-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0z" fill="#fff"/>
 <ellipse cx="200" cy="271" rx="118" ry="23" fill="#0000001f"/><ellipse cx="200" cy="266" rx="118" ry="23" fill="#fff"/><ellipse cx="200" cy="265" rx="92" ry="15" fill="#e4eef3"/><g id="plate"></g></g></svg><div class="say" id="say" aria-live="polite"></div></div>
 <div class="tot"><span><b id="mk">0</b> <span>ккал за сутки</span></span><span><b id="mp">0</b> <span>г белка</span></span><small>Расчёт приблизительный, на пациентах не проверен</small></div></div></section>
-<section class="body"><div id="list"></div>
+<section class="body"><div class="day"><strong id="dayt"></strong><button id="clr">Новый день</button><button id="prev" hidden></button></div><p class="dim">Записи хранятся только в этом телефоне, другие их не видят.</p><div id="list"></div>
 <div class="more"><label class="ck" for="br"><input type="checkbox" id="br"><span>Сосал грудь, сколько молока, неизвестно</span></label></div>
 <div class="more"><details><summary>Не забыли записать?</summary><p>Сок и сладкий чай, хлеб и масло, сахар в каше, угощение от соседей по палате, еду ночью.</p></details></div>
 <div id="bar"><button class="go" id="send">Отправить врачу</button></div>
-<div class="chips"><button class="ln" id="clr">Начать новый дневник</button><button class="ln" id="demo">Показать пример</button></div>
+<div class="chips"><button class="ln" id="demo">Показать пример</button></div>
 <p class="dim">Калькулятор не заменяет решение врача.</p></section></main>
 <main class="w" id="vrach" hidden>
 <div class="two"><section>
 <div class="dh"><h2>Расчёт для врача</h2><span id="dh" aria-hidden="true"></span></div><p class="dim">Расчёт приблизительный, на пациентах не проверен и не заменяет решение врача.</p>
+<div class="kid"><p id="kid"></p><button id="rst">Новый ребёнок</button></div>
 <div class="seg" role="group" aria-label="Отделение"><button id="mw">Обычное отделение</button><button id="mi">Реанимация</button></div>
 <div class="box"><h3>Дневник питания</h3><p id="src"></p>
 <label for="code">Сообщение от мамы<textarea id="code" rows="3" placeholder="Вставьте весь текст сообщения"></textarea></label>
@@ -164,7 +168,6 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 <fieldset><legend>Болезнь и стресс</legend><p class="dim">Отметьте всё, что есть. Коэффициент нужен для плана питания, на балл он не влияет. Из болезни, лихорадки и дефицита массы берётся один, самый большой. Дефицит массы считают от медианной массы для роста.</p><div id="dis"></div></fieldset></div>
 <label for="goal" id="goall" class="box" hidden>Назначенная цель, ккал/сут<input id="goal" inputmode="decimal" placeholder="Если есть"></label>
 <div id="nsl" class="box" hidden><label class="ck" for="ns"><input type="checkbox" id="ns"><span>К 72 часам питание не начато</span></label></div>
-<button class="ln" id="rst">Очистить данные ребёнка</button>
 <button id="mini" hidden></button></section><section class="stick"><div class="sum" id="r" aria-live="polite"></div>
 <button id="rc">Скопировать расчёт</button><p class="dim" id="rcs" role="status"></p></section></div>
 <div id="mulw" style="margin-top:22px"><details><summary>Сравнить с перемножением всех коэффициентов</summary>
@@ -186,7 +189,8 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 <li><a href="https://base.garant.ru/414308892/c7171af4b00c8f8993800bffbbc772ee/">Клинические рекомендации, 2026, приложение А3.16</a>: активность, болезнь, дефицит массы, рост после года.</li>
 <li><a href="https://rulaws.ru/acts/Klinicheskie-rekomendatsii-solt-bufdfija/">Клинические рекомендации, 2026</a>: белок у детей старше года.</li>
 <li>Калорийность: <a href="https://www.npmjs.com/package/tempo-food-db">таблицы USDA SR Legacy в наборе TempoLife</a> (CC BY 4.0). Русские блюда посчитаны из этих продуктов по типовой раскладке, её видно при выборе блюда. Творог, кефир, ряженка и смеси введены как типичные значения, их сверяют с этикеткой.</li></ul></div></div></details></main>
-<footer class="w"><p>Записи хранятся только на этом телефоне или компьютере и никуда не отправляются сами. Версия <span id="ver"></span></p></footer>
+<footer class="w"><details id="set"><summary>Настройки</summary><label class="ck" for="isdoc"><input type="checkbox" role="switch" id="isdoc" class="sw"><span>Я врач</span></label><p>Открывает расчёт для врача. Родителям он не нужен.</p></details><p>Записи хранятся только на этом телефоне или компьютере, другие их не видят. Сами они никуда не отправляются. Версия <span id="ver"></span></p></footer>
+<dialog id="ask" aria-labelledby="askh"><h2 id="askh"></h2><p id="askt"></p><div><button class="go" id="ask1"></button><button id="ask2"></button></div></dialog>
 <dialog id="first" aria-labelledby="fh"><h2 id="fh">Кто сегодня кушает?</h2><div class="pickf" id="pf"></div><p class="dim">На расчёт это не влияет. Потом можно выбрать другого: просто коснитесь его.</p></dialog>
 <dialog id="sheet" aria-labelledby="shh"><div class="sh"><div class="st"><button id="back" aria-label="Назад"></button><h2 id="shh"></h2><button id="shx" aria-label="Закрыть"></button></div>
 <div class="sb" id="s1"><input id="q" type="search" autocomplete="off" placeholder="Найти, например суп" aria-label="Найти продукт или блюдо" style="margin-bottom:12px"><div id="res"></div></div>
@@ -300,13 +304,13 @@ const MEALS=['Завтрак','Обед','Полдник','Ужин','Перек
 const DIS=[['Инфекция лёгкая',1.1],['Инфекция средней тяжести',1.2],['Тяжёлая инфекция, сепсис, после острой фазы',1.3],['После операции',1.1],['Перелом',1.2],['Травма головы или множественная',1.3],['Ожоги небольшие',1.25],['Ожоги около 40% поверхности',1.5],['Ожоги значительно больше 40%',2],['Дефицит массы от 10 до 20%',1.1],['Дефицит массы от 20 до 30%',1.2],['Дефицит массы более 30%',1.3]];
 const EQ={s:{m:[[59.5,-30],[22.7,504],[17.7,658]],f:[[58.3,-31],[20.3,486],[13.4,692]]},w:{m:[[60.9,-54],[22.7,495],[17.5,651]],f:[[61,-51],[22.5,499],[12.2,746]]}};
 const $=i=>document.getElementById(i);
-const VER='1.4.0 от 26.12.2026';$('ver').textContent=VER;
+const VER='1.5.0 от 26.12.2026';$('ver').textContent=VER;
 const KEY='pit-kalk-1',FIELDS=['sex','ay','am','kg','ivk','ivp','ivk2','ivp2','fo','act','t','goal','fa','fu','dm'],CHK=['ed','ob','full','np','js','ns','two','full2'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const num=v=>{v=String(v??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(v)?+v:NaN};
 const f0=x=>Math.round(x).toLocaleString('ru-RU'),f1=x=>(Math.round(x*10)/10).toLocaleString('ru-RU');
 const norm=s=>s.toLowerCase().replace(/ё/g,'е');
-let S={v:1,e:[],own:[],rec:[],meal:'Завтрак',br:false,d:null,icu:false,f:{},dz:[],dx:null,fox:'girl',c:'',dx2:null,pk:false},sel=null,undo=null,tt,step='',cat=null;
+let S={v:1,e:[],own:[],rec:[],rm:{},meal:'Завтрак',br:false,d:null,icu:false,f:{},dz:[],dx:null,fox:'girl',c:'',dx2:null,pk:false,prev:null,kd:null,at:0,loc:true,doc:false},sel=null,undo=null,tt,step='',cat=null;
 
 /* ---------- расчёт (чистые функции) ---------- */
 function bmr(fo,sex,mo,kg){const [a,b]=EQ[fo][sex][mo<36?0:mo<120?1:2];return Math.round(a*kg+b)}
@@ -342,10 +346,14 @@ function find(q){const w=norm(q).split(/\s+/).filter(Boolean),a=all();
  const hit=a.filter(x=>{const t=norm(x.n+' '+x.a+' '+x.g);return w.every(y=>t.includes(y)||(y.length>4&&t.includes(y.slice(0,-1))))});
  return hit.sort((x,y)=>norm(y.n).startsWith(w[0])-norm(x.n).startsWith(w[0]))}
 const row=x=>`<button class="fd" data-n="${esc(x.n)}"><span class="pic">${icon(x.n)}</span><span>${esc(x.n)}</span><small>${x.k} ккал<br>на 100 ${un(x)}</small></button>`;
+// Подсказки по приёму пищи. Остальное в поиске и за кнопкой «Все блюда»: принесённая еда бывает любой.
+const SUG={"Завтрак": ["Каша овсяная на молоке", "Каша манная на молоке", "Каша рисовая на молоке", "Каша гречневая на молоке", "Каша «Дружба» на молоке", "Омлет на молоке", "Яйцо варёное", "Сырники", "Творог 5%", "Запеканка творожная", "Блины, оладьи", "Хлеб белый, батон", "Масло сливочное", "Сыр твёрдый", "Йогурт сладкий с фруктами", "Какао на молоке с сахаром", "Чай с сахаром (2 ч. л. на стакан)"], "Обед": ["Суп куриный с вермишелью", "Борщ со сметаной", "Щи из капусты со сметаной", "Рассольник", "Суп с фрикадельками", "Котлета куриная", "Тефтели в соусе", "Гуляш из говядины", "Курица варёная, грудка", "Рыба белая отварная, минтай, треска", "Картофельное пюре с молоком и маслом", "Гречка с маслом", "Макароны с маслом", "Рис с маслом", "Салат из огурцов и помидоров с маслом", "Хлеб ржаной", "Компот с сахаром"], "Полдник": ["Яблоко", "Банан", "Груша", "Яблочное пюре без сахара", "Кефир 2,5%", "Ряженка 4%", "Йогурт сладкий с фруктами", "Творог 5%", "Запеканка творожная", "Булочка сдобная", "Печенье сахарное", "Молоко 2–2,5%", "Кисель", "Сок яблочный"], "Ужин": ["Котлета паровая куриная", "Тефтели в соусе", "Рыба белая отварная, минтай, треска", "Курица варёная, грудка", "Запеканка творожная", "Омлет на молоке", "Картофельное пюре с молоком и маслом", "Гречка с маслом", "Макароны с маслом", "Овощное рагу", "Капуста тушёная", "Каша овсяная на молоке", "Каша рисовая на молоке", "Вареники с творогом", "Хлеб белый, батон", "Кефир 2,5%", "Чай с сахаром (2 ч. л. на стакан)"], "Перекус": ["Яблоко", "Банан", "Мандарин", "Груша", "Йогурт сладкий с фруктами", "Кефир 2,5%", "Сыр твёрдый", "Печенье сахарное", "Сушки, баранки", "Булочка сдобная", "Сок яблочный", "Молоко 2–2,5%"], "Ночь": ["Молоко 2–2,5%", "Кефир 2,5%", "Вода, чай без сахара", "Детская молочная смесь, готовая", "Сцеженное грудное молоко", "Банан", "Печенье сахарное", "Хлеб белый, батон"]},HEAD={'Завтрак':'Часто на завтрак','Обед':'Часто на обед','Полдник':'Часто на полдник','Ужин':'Часто на ужин','Перекус':'Часто на перекус','Ночь':'Часто ночью'};
 function drawRes(){const q=$('q').value.trim(),own='<button class="ln" data-own>Нет в списке? Добавить с этикетки</button>';let h;
  if(q){const r=find(q);h=(r.length?r.map(row).join(''):'<p>Не нашлось. Попробуйте другое слово.</p>')+own}
- else if(cat)h=all().filter(x=>x.g===cat).map(row).join('')+own;
- else{const rec=S.rec.map(n=>all().find(x=>x.n===n)).filter(Boolean).slice(0,4);h='<div class="cats">'+CATS.map(c=>`<button data-c="${c[0]}">${sv(IC[c[1]])}${c[0]}</button>`).join('')+(S.own.length?`<button data-c="Мои продукты">${sv(IC.own)}Мои продукты</button>`:'')+`<button data-own>${sv(IC.own)}С этикетки</button></div>`+(rec.length?'<h3 style="margin:18px 0 10px">Недавно добавляли</h3>'+rec.map(row).join(''):'')}
+ else if(cat&&cat!=='*')h=all().filter(x=>x.g===cat).map(row).join('')+own;
+ else if(cat)h='<div class="cats">'+CATS.map(c=>`<button data-c="${c[0]}">${sv(IC[c[1]])}${c[0]}</button>`).join('')+(S.own.length?`<button data-c="Мои продукты">${sv(IC.own)}Мои продукты</button>`:'')+`<button data-own>${sv(IC.own)}С этикетки</button></div>`;
+ else{const f=n=>all().find(x=>x.n===n),rec=(S.rm[S.meal]||[]).map(f).filter(Boolean),L=SUG[S.meal].filter(n=>!rec.some(x=>x.n===n)).map(f);
+  h=`<div class="chips"><button data-c="*">Все блюда</button><button data-c="Для малышей и лечебное питание">Смеси и грудное молоко</button></div>`+(rec.length?'<h3>Уже записывали</h3>'+rec.map(row).join(''):'')+`<h3 style="margin-top:14px">${HEAD[S.meal]}</h3>`+L.map(row).join('')+'<div class="chips" style="margin-top:14px"><button data-c="*">Другое: все блюда</button></div>'+own}
  $('res').innerHTML=h}
 function drawPick(){if(!sel)return;const x=sel.x,src=x.s==='R'?'Посчитано по раскладке: '+x.r.map(i=>i[0]+' '+i[1]+' г').join(', ')+'. Выход '+x.y+' г.':x.s==='L'?'Типичное значение. Если есть упаковка, добавьте продукт с этикетки.':x.s==='O'?'Ваш продукт.':x.s==='Z'||!x.s?'':x.s;
  $('s2').innerHTML=`<div class="ph">${icon(x.n)}<h2>${esc(x.n)}</h2><p id="pv" class="dim" style="margin:0 auto 14px"></p></div>
@@ -356,10 +364,10 @@ function drawPick(){if(!sel)return;const x=sel.x,src=x.s==='R'?'Посчитан
  ${src?`<details><summary>Откуда калорийность</summary><p class="dim">${x.k} ккал на 100 ${un(x)}. ${esc(src)}</p></details>`:''}`;$('pdel').hidden=sel.i==null;pv()}
 function pv(){const g=num(sel.g)*sel.f,ok=g>0&&g<=3000;$('pv').textContent=ok?`${f0(g)} ${un(sel.x)}, ${f0(sel.x.k*g/100)} ккал`:sel.g?'Введите число от 1 до 3000':'Выберите порцию';$('padd').disabled=!ok;$('padd').textContent=sel.i==null?'Добавить':'Сохранить';document.querySelectorAll('#s2 [data-g]').forEach(b=>b.setAttribute('aria-pressed',num(sel.g)===+b.dataset.g))}
 function open(s){step=s;$('s1').hidden=s!=='list';$('s2').hidden=$('f2').hidden=s!=='pick';$('s3').hidden=$('f3').hidden=s!=='own';$('s4').hidden=s!=='send';if(s==='send'){glad(false);links()}
- $('back').style.visibility=(s==='list'&&!cat)||(s==='pick'&&sel.i!=null)||s==='send'?'hidden':'visible';$('shh').textContent=s==='send'?'Отправить врачу':s==='own'?'Свой продукт':s==='list'&&cat?cat:S.meal;
+ $('back').style.visibility=(s==='list'&&!cat)||(s==='pick'&&sel.i!=null)||s==='send'?'hidden':'visible';$('shh').textContent=s==='send'?'Отправить врачу':s==='own'?'Свой продукт':s==='list'&&cat?(cat==='*'?'Все блюда':cat):S.meal;
  if(s==='list')drawRes();if(s==='pick')drawPick();if(!$('sheet').open){$('sheet').showModal();$('sheet').focus()}for(const i of['s1','s2'])$(i).scrollTop=0}
 const word=n=>n%10===1&&n%100!==11?'запись':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'записи':'записей';
-function drawList(){const t=total(S.e);$('mk').textContent=f0(t.k);$('mp').textContent=(t.u?'от ':'')+f0(t.p);$('br').checked=S.br;$('demo').hidden=!!S.e.length;$('clr').hidden=!S.e.length&&!S.br;
+function drawList(){const t=total(S.e);$('mk').textContent=f0(t.k);$('mp').textContent=(t.u?'от ':'')+f0(t.p);$('br').checked=S.br;$('demo').hidden=!!S.e.length;{const z=!S.e.length&&!S.br;$('clr').hidden=z;$('dayt').textContent=z?'Новый дневник':'Дневник'+(S.d?' за '+S.d:'');$('prev').hidden=!(z&&S.prev);if(S.prev)$('prev').textContent='Вернуть прошлый'+(S.prev.d?', '+S.prev.d:'')}
  $('say').textContent=S.e.length?`Записали! Уже ${S.e.length} ${word(S.e.length)}`:'Привет! Что сегодня ели?';
  const L=S.e.slice(-5);$('plate').innerHTML=L.map((x,i)=>`<g transform="translate(${200-L.length*19+i*38-2} ${i%2?219:225})"><svg width="42" height="42" viewBox="0 0 48 48">${icon(x.n).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`).join('');
  $('list').innerHTML=MEALS.map((m,k)=>{const r=S.e.map((x,i)=>[x,i]).filter(([x])=>x.m===m);return `<div class="meal"><button class="mh" data-add="${m}" aria-label="${m}: добавить еду"><span class="pic" style="--c:${COL[k]}">${sv(IC[MI[k]])}</span><span><strong>${m}</strong>${r.length?f0(total(r.map(y=>y[0])).k)+' ккал':'<span class="dim">Добавить еду</span>'}</span>${r.length?'':im(k%2?'boy':'girl',k===5?3:1,'peek')}<i class="${r.length?'':'pl'}">${st('M12 5v14M5 12h14')}</i></button>`+r.map(([x,i])=>`<button class="it" data-i="${i}"><span class="pic">${icon(x.n)}</span><span>${esc(x.n)}<small>${f1(x.g)} ${un(all().find(y=>y.n===x.n)||{n:x.n})}, ${f0(x.k*x.g/100)} ккал${x.h?', принесли':''}</small></span>${st('M9 5l7 7-7 7')}</button>`).join('')+'</div>'}).join('')}
@@ -374,7 +382,7 @@ $('pf').innerHTML=[['girl','Лисичка'],['boy','Лисёнок в очка�
 $('pf').onclick=e=>{const b=e.target.closest('button');if(b){$('first').close();choose(b.dataset.pick)}};
 $('duo').innerHTML=im('girl',0)+im('boy',0);$('dh').innerHTML=im('girl',1)+im('boy',1);
 const glad=v=>$('duo').querySelectorAll('img').forEach(x=>x.src=FOX[x.dataset.n][v?2:0]);
-const ask=()=>{if(!S.pk&&location.hash!=='#vrach'&&!$('first').open&&!$('sheet').open)$('first').showModal()};
+const ask=()=>{if(!S.pk&&!isV()&&!$('first').open&&!$('sheet').open)$('first').showModal()};
 function mom(){drawList();save();doc()}
 const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const un64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt()));
@@ -395,17 +403,18 @@ function parse(txt){const m=txt.match(RX);if(!m)throw 0;let a=JSON.parse(un64(m[
  return{c,d:typeof a[0]==='string'?a[0].slice(0,20):null,br:!!a[1],e:a[2].map(x=>{if(!MEALS[x[0]]||typeof x[1]!=='string'||!ok(x[2],900)||!(x[3]===null||ok(x[3],100))||!ok(x[4],3000))throw 0;return{m:MEALS[x[0]],n:x[1].slice(0,80),k:x[2],p:x[3],g:x[4],h:!!x[5]}})}}
 function add(x,g,h){if(!S.d)S.d=new Date().toLocaleDateString('ru-RU');S.e.push({m:S.meal,n:x.n,k:x.k,p:x.p,g:Math.round(g*10)/10,h})}
 
+let base=false;
 const shut=()=>$('sheet').close();
 $('list').onclick=e=>{const a=e.target.closest('[data-add]'),b=e.target.closest('[data-i]');if(a){S.meal=a.dataset.add;cat=null;sel=null;$('q').value='';open('list')}
  else if(b){const i=+b.dataset.i,x=S.e[i];S.meal=x.m;sel={x:{...(all().find(y=>y.n===x.n)||{g:'',m:[],s:''}),n:x.n,k:x.k,p:x.p},g:String(x.g).replace('.',','),f:1,h:x.h,i};open('pick')}};
 $('q').oninput=drawRes;
-$('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c){cat=b.dataset.c;open('list')}else if('own'in b.dataset){$('oerr').hidden=true;open('own')}else{sel={x:all().find(x=>x.n===b.dataset.n),g:'',f:1,h:false};open('pick')}};
-$('back').onclick=()=>{if(step==='list'){cat=null;$('q').value='';open('list')}else open('list')};
+$('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c){base=!cat;cat=b.dataset.c;open('list')}else if('own'in b.dataset){$('oerr').hidden=true;open('own')}else{sel={x:all().find(x=>x.n===b.dataset.n),g:'',f:1,h:false};open('pick')}};
+$('back').onclick=()=>{if(step==='list'){cat=cat&&cat!=='*'&&!$('q').value&&!base?'*':null;$('q').value='';open('list')}else open('list')};
 $('shx').onclick=shut;$('sheet').onclick=e=>{if(e.target===$('sheet'))shut()};
 $('s2').oninput=e=>{if(e.target.id==='pg'){sel.g=e.target.value;pv()}if(e.target.id==='ph')sel.h=e.target.checked};
 $('s2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.g){sel.g=d.g;$('pg').value=d.g;pv()}else if(d.s){const g=Math.min(3000,Math.max(0,(num(sel.g)||0)+ +d.s));sel.g=g?String(g).replace('.',','):'';$('pg').value=sel.g;pv()}else if(d.f){sel.f=+d.f;document.querySelectorAll('.ate button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.f===sel.f));pv()}};
 $('padd').onclick=()=>{const n=sel.x.n,g=num(sel.g)*sel.f;if(sel.i!=null){const i=sel.i,o=S.e[i];S.e[i]={...o,g:Math.round(g*10)/10,h:sel.h};shut();mom();toast('Сохранено',()=>{S.e[i]=o;mom()});return}
- add(sel.x,g,sel.h);S.rec=[n,...S.rec.filter(x=>x!==n)].slice(0,8);shut();mom();$('foxes').classList.remove('hop');void $('list').offsetWidth;$('foxes').classList.add('hop');fox(true);const i=S.e.length-1;toast('Добавлено: '+n,()=>{S.e.splice(i,1);mom()})};
+ add(sel.x,g,sel.h);S.rm={...S.rm,[S.meal]:[n,...(S.rm[S.meal]||[]).filter(x=>x!==n)].slice(0,4)};shut();mom();$('foxes').classList.remove('hop');void $('list').offsetWidth;$('foxes').classList.add('hop');fox(true);const i=S.e.length-1;toast('Добавлено: '+n,()=>{S.e.splice(i,1);mom()})};
 $('pdel').onclick=()=>{const i=sel.i,x=S.e.splice(i,1)[0];shut();mom();toast('Удалено: '+x.n,()=>{S.e.splice(i,0,x);mom()})};
 $('demo').onclick=()=>{const m=S.meal,pick=(m,n,g,h)=>{S.meal=m;add(FOODS.find(x=>x.n===n),g,h)};pick('Завтрак','Каша овсяная на молоке',100);pick('Завтрак','Чай с сахаром (2 ч. л. на стакан)',200);pick('Обед','Суп куриный с вермишелью',150);pick('Обед','Хлеб белый, батон',25);pick('Перекус','Печенье сахарное',48,true);pick('Ужин','Банан',110,true);S.meal=m;mom();toast('Это пример, потом удалите его',()=>{S.e=[];S.d=null;mom()})};
 $('br').onchange=e=>{S.br=e.target.checked;mom()};
@@ -415,18 +424,28 @@ $('send').onclick=()=>{$('cc').value=S.c;open('send')};$('cc').oninput=e=>{S.c=e
 $('tg').onclick=$('mx').onclick=()=>glad(true);
 $('copy').onclick=async()=>{glad(true);const t=message();$('out').value=t;const ok=await copy(t,$('out'));$('cst').textContent=ok?'Скопировано. Вставьте в сообщение врачу целиком.':'Скопируйте выделенный текст ниже целиком.'};
 if(navigator.share&&/^https?:$/.test(location.protocol)&&window.PWA){$('share').hidden=false;$('copy').classList.remove('go');$('share').onclick=()=>navigator.share({text:message()}).then(()=>glad(true)).catch(e=>{if(e.name!=='AbortError')$('copy').click()})}
-$('clr').onclick=()=>{const o={e:S.e,d:S.d,br:S.br,c:S.c};S.e=[];S.d=null;S.c='';S.br=false;$('out').hidden=true;mom();toast('Дневник очищен',()=>{Object.assign(S,o);mom()})};
+// Вопрос с двумя ответами. Закрыли без ответа: ничего не меняется.
+let askf=null;function question(h,p,a,b,f){if(document.querySelector('dialog[open]'))return false;$('askh').textContent=h;$('askt').textContent=p;$('ask1').textContent=a;$('ask2').textContent=b;askf=f;$('ask').showModal();return true}
+const isV=()=>S.doc===true&&location.hash==='#vrach';
+const reply=n=>{const f=askf;askf=null;$('ask').close();f?.(n)};$('ask1').onclick=()=>reply(1);$('ask2').onclick=()=>reply(2);$('ask').onclose=()=>{const f=askf;askf=null;f?.(0)};
+const today=()=>new Date().toLocaleDateString('ru-RU');
+// Прошлый дневник не стирается, пока не начат ещё один: его можно вернуть кнопкой.
+function newDay(){if(S.e.length||S.br)S.prev={e:S.e,d:S.d,br:S.br};S.e=[];S.d=null;S.br=false;S.kd=null;mom();toast('Начат новый дневник',goBack)}
+function goBack(){const p=S.prev;if(!p||S.e.length)return;S.prev=null;S.e=p.e;S.d=p.d;S.br=p.br;S.kd=today();mom()}
+$('clr').onclick=newDay;$('prev').onclick=goBack;
+function oldDay(){if(isV()||!S.e.length||!S.d||S.d===today()||S.kd===today())return;question(`Дневник за ${S.d}`,'Записи с прошлого раза на месте. Продолжить их или начать новый день? Прошлый дневник можно будет вернуть.','Продолжить','Начать новый день',n=>{if(n===2)newDay();else if(n===1){S.kd=today();save()}})}
+$('first').addEventListener('close',oldDay);
 
 /* ---------- врач ---------- */
 $('dis').innerHTML=DIS.map((d,i)=>`<label class="ck" for="d${i}"><input type="checkbox" id="d${i}" data-d="${i}"><span>${d[0]}</span><em>${d[1].toLocaleString('ru-RU')}</em></label>`).join('');
 {const s=(a,b)=>`${String(a).replace('.',',')}М ${b<0?'−':'+'} ${Math.abs(b)}`;$('ft').innerHTML=['До 3 лет','3–10 лет','10–18 лет'].flatMap((n,i)=>['m','f'].map(x=>`<tr><td>${n}, ${x==='m'?'мальчики':'девочки'}</td><td>${s(...EQ.s[x][i])}</td><td>${s(...EQ.w[x][i])}</td></tr>`)).join('')}
 let report='';
 function doc(){
- const icu=S.icu,D=S.dx||S,v=i=>$(i).value,two=!icu&&$('two').checked,D2=two?S.dx2:null,T1=total(D.e),T2=D2?total(D2.e):null;
+ const icu=S.icu,D=S.dx||(S.loc?S:{e:[],d:null,br:false}),v=i=>$(i).value,two=!icu&&$('two').checked,D2=two?S.dx2:null,T1=total(D.e),T2=D2?total(D2.e):null;
  const T=T2?{k:(T1.k+T2.k)/2,p:(T1.p+T2.p)/2,u:T1.u||T2.u}:T1,desc=(x,t)=>`${x.d?x.d+': ':''}записей ${x.e.length}, ${f0(t.k)} ккал, белок ${t.u?'не меньше ':''}${f0(t.p)} г.`;
  $('twob').hidden=icu;$('day2').hidden=!two;$('src2').textContent=D2?(D2.c?`Код ребёнка: ${D2.c}. `:'')+'Загружен. '+desc(D2,T2):'Второй дневник ещё не загружен.';$('npl').textContent='Белковой еды почти не было'+(two?' за оба дня':'');
  $('mw').setAttribute('aria-pressed',!icu);$('mi').setAttribute('aria-pressed',icu);$('ward').hidden=$('mulw').hidden=icu;$('goall').hidden=$('nsl').hidden=!icu;
- $('src').textContent=(D.c?`Код ребёнка: ${D.c}. `:'')+(S.dx?'Загружен из сообщения. ':'С этого устройства. ')+desc(D,T1);
+ $('src').textContent=(D.c?`Код ребёнка: ${D.c}. `:'')+(S.dx?'Загружен из сообщения. '+desc(D,T1):D.e.length?'С этого устройства. '+desc(D,T1):'Дневник ещё не загружен.');kid();
  $('kgl').textContent=$('ed').checked?'Масса до отёков, кг':'Масса, кг';
  const y=v('ay').trim()===''?0:num(v('ay')),m=v('am').trim()===''?0:num(v('am')),mo=y*12+m,kg=num(v('kg')),sex=v('sex'),need1=[];
  if(!sex)need1.push('пол');if(!(v('ay').trim()||v('am').trim()))need1.push('возраст');if(!(kg>0))need1.push('массу');
@@ -467,21 +486,36 @@ function doc(){
 }
 function mini(){const m=$('mini'),b=[...document.querySelectorAll('#r .big')].map(x=>x.textContent);m.hidden=!b.length;m.textContent=b[1]?`${b[0]}, балл ${b[1]}. Подробнее`:`${b[0]}. Подробнее`}
 new MutationObserver(mini).observe($('r'),{childList:true});$('mini').onclick=()=>$('r').scrollIntoView({block:'start'});
-function keep(){for(const i of FIELDS)S.f[i]=$(i).value;for(const i of CHK)S.f[i]=$(i).checked;S.dz=[...document.querySelectorAll('[data-d]:checked')].map(x=>+x.dataset.d);save();doc()}
+// Чьи данные открыты: главный риск здесь смешать двух детей.
+const hasKid=()=>!!(S.dx||S.dx2||S.dz.length||['ay','am','kg','ivk','ivp','t','goal','sex'].some(k=>S.f[k])||CHK.some(k=>S.f[k]));
+function who(){const f=S.f,c=(S.dx&&S.dx.c)||(S.dx2&&S.dx2.c),a=[c?'код '+c:'код не указан'];if(f.ay||f.am)a.push('возраст '+[f.ay&&f.ay+' г.',f.am&&f.am+' мес.'].filter(Boolean).join(' '));if(f.kg)a.push('масса '+f.kg+' кг');return a.join(', ')}
+const when=()=>S.at?new Date(S.at).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'раньше';
+function kid(){$('kid').textContent=hasKid()?`Сейчас открыт ребёнок: ${who()}. Введено: ${when()}.`:'Данные ребёнка не введены. Они хранятся только на этом устройстве, другие их не видят.';$('rst').hidden=!hasKid()}
+let seen=false;function oldKid(){if(!isV()||seen)return;seen=true;if(hasKid())question('Это тот же ребёнок?',`Остались данные прошлого расчёта: ${who()}. Введено: ${when()}.`,'Новый ребёнок','Тот же, продолжить',n=>{if(n===1)newKid()})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;oldDay();if(Date.now()-S.at>36e5){seen=false;oldKid()}});
+function newKid(){const o={f:S.f,dz:S.dz,dx:S.dx,dx2:S.dx2,at:S.at,loc:S.loc};S.dz=[];S.dx=S.dx2=null;S.loc=false;S.f={};for(const i of FIELDS){const e=$(i);if(e.tagName==='SELECT')e.selectedIndex=Math.max(0,[...e.options].findIndex(x=>x.defaultSelected));else e.value=''}for(const i of CHK)$(i).checked=false;document.querySelectorAll('[data-d]').forEach(x=>x.checked=false);$('code').value=$('code2').value=$('rcs').textContent='';$('cerr').hidden=$('cerr2').hidden=true;keep();toast('Данные ребёнка очищены',()=>{Object.assign(S,o);fill();save();doc()})}
+function keep(){S.at=Date.now();for(const i of FIELDS)S.f[i]=$(i).value;for(const i of CHK)S.f[i]=$(i).checked;S.dz=[...document.querySelectorAll('[data-d]:checked')].map(x=>+x.dataset.d);save();doc()}
 function fill(){for(const i of FIELDS)if(S.f[i]!=null&&($(i).tagName!=='SELECT'||[...$(i).options].some(o=>o.value===S.f[i])))$(i).value=S.f[i];for(const i of CHK)$(i).checked=!!S.f[i];document.querySelectorAll('[data-d]').forEach(x=>x.checked=S.dz.includes(+x.dataset.d))}
 $('vrach').addEventListener('input',e=>{if(!/^code/.test(e.target.id))keep()});
 $('mw').onclick=()=>{S.icu=false;save();doc()};$('mi').onclick=()=>{S.icu=true;save();doc()};
 const fresh=()=>{$('full').checked=$('np').checked=$('ns').checked=$('two').checked=$('full2').checked=false;S.dx2=null;$('ivk2').value=$('ivp2').value='';keep()};
-$('load').onclick=()=>{let x;try{x=parseAll($('code').value)}catch{}$('cerr').hidden=!!x;$('cerr').textContent='Код не распознан. Скопируйте сообщение целиком, до последней точки.';if(x){S.dx=x[0];$('code').value='';fresh();if(x[1]){S.dx2=x[1];$('two').checked=true;keep()}}};
+$('load').onclick=()=>{let x;try{x=parseAll($('code').value)}catch{}$('cerr').hidden=!!x;$('cerr').textContent='Код не распознан. Скопируйте сообщение целиком, до последней точки.';if(!x)return;const put=()=>{S.dx=x[0];$('code').value='';fresh();if(x[1]){S.dx2=x[1];$('two').checked=true;keep()}};
+ // Второй дневник подряд при заполненных данных: другой ребёнок или тот же?
+ if(S.dx&&(S.f.kg||S.f.ay||S.f.am)&&(!x[0].c||x[0].c!==S.dx.c))question('Это тот же ребёнок?',`Сейчас открыт: ${who()}. В новом сообщении ${x[0].c?'код '+x[0].c:'кода нет'}.`,'Другой ребёнок, очистить поля','Тот же ребёнок',n=>{if(n===1)newKid();if(n)put()});else put()};
 $('load2').onclick=()=>{let x;try{x=parse($('code2').value)}catch{}$('cerr2').hidden=!!x;$('cerr2').textContent='Код не распознан. Скопируйте сообщение целиком, до последней точки.';if(x){S.dx2=x;$('code2').value='';$('full2').checked=false;$('ivk2').value=$('ivp2').value='';keep()}};
-$('local').onclick=()=>{S.dx=null;$('cerr').hidden=true;fresh()};
-$('rst').onclick=()=>{const o={f:S.f,dz:S.dz,dx:S.dx,dx2:S.dx2};S.dz=[];S.dx=S.dx2=null;S.f={};for(const i of FIELDS){const e=$(i);if(e.tagName==='SELECT')e.selectedIndex=Math.max(0,[...e.options].findIndex(x=>x.defaultSelected));else e.value=''}for(const i of CHK)$(i).checked=false;document.querySelectorAll('[data-d]').forEach(x=>x.checked=false);keep();toast('Данные очищены',()=>{Object.assign(S,o);fill();keep()})};
+$('local').onclick=()=>{S.dx=null;S.loc=true;$('cerr').hidden=true;fresh()};
+$('rst').onclick=newKid;
 $('rc').onclick=async()=>{const ok=await copy(report);$('rcs').textContent=ok?'Скопировано.':'Браузер не дал скопировать. Выделите результат вручную.'};
 
 /* ---------- вкладки и запуск ---------- */
-function tab(){const v=location.hash==='#vrach';document.body.classList.toggle('doc',v);$('mama').hidden=v;$('vrach').hidden=!v;$('t-mama').setAttribute('aria-selected',!v);$('t-vrach').setAttribute('aria-selected',v);if(v)doc();else if(S.pk!==undefined)ask()}
+// Режим врача: булев S.doc, по умолчанию выключен. Это удобство, а не защита. Ссылка с #doctor включает его сразу.
+function tab(){if(location.hash==='#doctor'){S.doc=true;save();history.replaceState(null,'','#vrach')}
+ $('nav').hidden=!S.doc;$('isdoc').checked=S.doc;const v=isV();document.body.classList.toggle('doc',v);$('mama').hidden=v;$('vrach').hidden=!v;$('t-mama').setAttribute('aria-selected',!v);$('t-vrach').setAttribute('aria-selected',v);if(v){doc();if(ready)oldKid()}else if(ready){ask();oldDay()}}
+let ready=false;
+function setDoc(on){S.doc=on;save();location.hash=on?'vrach':'mama';tab();scrollTo(0,0);if(!on)toast('Расчёт врача скрыт, данные не удалены',()=>setDoc(true))}
+$('isdoc').onchange=e=>{const on=e.target.checked;if(!on)return setDoc(false);e.target.checked=false;question('Вы врач?','Здесь расчёт потребности и балл для врача. Для дневника питания это не нужно.','Нет, вернуться к дневнику','Да, я врач',n=>{if(n===2)setDoc(true)})};
 $('t-mama').onclick=()=>{location.hash='mama';tab()};$('t-vrach').onclick=()=>{location.hash='vrach';tab()};addEventListener('hashchange',tab);
-function start(d){let o=d&&d.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&o.v===1)S={...S,...o};fox();fill();if(d&&d.q)$('q').value=d.q;mom();tab();if(d&&d.step){sel=d.sel;cat=d.cat;open(d.step)}ask()}
+function start(d){let o=d&&d.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&o.v===1)S={...S,...o};S.doc=S.doc===true;if(S.doc&&!location.hash)history.replaceState(null,'','#vrach');fox();fill();if(d&&d.q)$('q').value=d.q;mom();tab();if(d&&d.step){sel=d.sel;cat=d.cat;open(d.step)}ready=true;if(d&&d.S)seen=true;else{ask();oldDay();oldKid()}}
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,sel,cat,step:$('sheet').open?step:'',q:$('q').value}));
 if(h?.ready)h.ready(start);else start(h?.data);
 }
