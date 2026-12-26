@@ -147,7 +147,7 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 <section data-st="1"><div class="two"><div>
 <div class="box"><h3>Ребёнок</h3><div class="row"><label for="sex">Пол<select id="sex"><option value="">Выберите</option><option value="m">Мальчик</option><option value="f">Девочка</option></select></label>
 <label for="dob">Дата рождения<input id="dob" type="date"></label><label for="adm">День поступления<input id="adm" type="date"></label></div>
-<div class="row"><label for="ay">Или возраст, лет<input id="ay" inputmode="numeric"></label><label for="am">и месяцев<input id="am" inputmode="numeric"></label><label for="ga">Недоношен: родился на неделе<input id="ga" inputmode="numeric" placeholder="Если раньше 37"></label></div></div>
+<div class="row"><label for="ay">Или возраст, лет<input id="ay" inputmode="numeric"></label><label for="am">и месяцев<input id="am" inputmode="numeric"></label><label for="ga">Срок гестации, недель<input id="ga" placeholder="Если раньше 37"></label></div></div>
 <div class="box"><h3>Измерения</h3><div class="row"><label for="kg"><span id="kgl">Масса, кг</span><input id="kg" inputmode="decimal"></label><label for="ht">Рост или длина, см<input id="ht" inputmode="decimal"></label><label for="pos">Измеряли<select id="pos"><option value="">До 2 лет лёжа, дальше стоя</option><option value="l">Лёжа</option><option value="s">Стоя</option></select></label><label for="muac">Окружность плеча, см<input id="muac" inputmode="decimal" placeholder="Недоминантная рука"></label></div>
 <p class="dim">Масса недостоверна, если есть:</p><label class="ck" for="ed"><input type="checkbox" id="ed"><span>Отёки, асцит, диализ или задержка жидкости</span></label><label class="ck" for="deh"><input type="checkbox" id="deh"><span>Обезвоживание, диуретики или большой объём инфузий</span></label>
 <div id="kgmw" hidden><label for="kgm">Масса сегодня, с отёками, кг<input id="kgm" inputmode="decimal"></label></div><label class="ck" for="ob"><input type="checkbox" id="ob"><span>Ожирение</span></label></div>
@@ -324,7 +324,7 @@ const EQ={s:{m:[[59.5,-30],[22.7,504],[17.7,658]],f:[[58.3,-31],[20.3,486],[13.4
 const $=i=>document.getElementById(i);
 // Режим реанимации спрятан: шкала сейчас только для многопрофильного стационара. Вернуть: true.
 const ICU=false;document.querySelectorAll('.icu').forEach(e=>e.hidden=!ICU);
-const VER='1.7.2 от 26.12.2026';$('ver').textContent=VER;
+const VER='1.7.3 от 26.12.2026';$('ver').textContent=VER;
 const KEY='pit-kalk-1',FIELDS=['sex','ay','am','kg','ivk','ivp','ivk2','ivp2','fo','act','t','goal','fa','fu','dm','dob','adm','ga','ht','pos','muac','kgm',...[0,1,2,3,4,5].map(i=>'fs'+i),'fsum','fpre','rr','sbp','cons','cmp','less','kg2'],CHK=['ed','ob','full','np','js','ns','two','full2','deh','rf1','rf2','rf3','rf4','rf5','rf6','nc','kg2ok'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const num=v=>{v=String(v??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(v)?+v:NaN};
@@ -347,7 +347,7 @@ function score(p){return p>=75?0:p>=50?1:p>=25?2:3}
 function scoreIcu(p){return p>66?0:p>=33?1:2}
 function ft(t){return t>=41?1.4:t>=40?1.3:t>=39?1.2:t>38?1.1:1}
 function total(e){let k=0,p=0,u=false;for(const x of e){k+=x.k*x.g/100;if(x.p==null){if(x.g)u=true}else p+=x.p*x.g/100}return{k,p,u}}
-window.__calc={scale:o=>scale(o),zall:o=>zall(o),qband:x=>qband(x),zScore:x=>zScore(x),fssScore:x=>fssScore(x),riskOf:x=>riskOf(x),hashes:()=>FOODS.map(x=>hash(x.n)),message,parse,set:o=>Object.assign(S,o),FOODS,plan,repeat,grow,bmr,growth,illness,need,score,scoreIcu,ft,total};
+window.__calc={corr:(d,g)=>corr(d,g),gaDays:s=>gaDays(s),scale:o=>scale(o),zall:o=>zall(o),qband:x=>qband(x),zScore:x=>zScore(x),fssScore:x=>fssScore(x),riskOf:x=>riskOf(x),hashes:()=>FOODS.map(x=>hash(x.n)),message,parse,set:o=>Object.assign(S,o),FOODS,plan,repeat,grow,bmr,growth,illness,need,score,scoreIcu,ft,total};
 
 /* ---------- хранение ---------- */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
@@ -503,10 +503,14 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 // Дата рождения даёт точный возраст для таблиц ВОЗ; без неё берутся годы и месяцы.
 function dob(){const b=$('dob').value,on=!!b;if(on&&!$('adm').value)$('adm').value=iso(new Date());$('ay').readOnly=$('am').readOnly=on;if(!on)return;const a=$('adm').value,d=DN(a)-DN(b);if(!(d>=0)){$('ay').value=$('am').value='';return}
  const [y,m,D]=b.split('-').map(Number),[Y,M,E]=a.split('-').map(Number),mo=(Y-y)*12+M-m-(E<D?1:0);$('ay').value=Math.floor(mo/12);$('am').value=mo%12}
+// Срок гестации в днях: «31» или «31+6»; NaN, если записан иначе.
+const gaDays=s=>{if(!s)return null;const m=/^(\d\d)(?:\s*\+\s*([0-6]))?$/.exec(s);return m&&+m[1]>=22&&+m[1]<=42?m[1]*7+ +(m[2]||0):NaN};
+// Недоношенные: скорректированный возраст, пока он меньше 3 лет (родился раньше 32 недель) или 2 лет (32–36 недель включительно).
+function corr(days,g){if(g==null||!(g<259))return days;const c=days-(280-g);return c<(g<224?1095.75:730.5)?c:days}
 function kidData(){const v=i=>$(i).value.trim(),n=i=>{const x=num(v(i));return x>0?x:null},ck=i=>$(i).checked,mo=(num(v('ay'))||0)*12+(num(v('am'))||0),has=v('ay')!==''||v('am')!=='';
- let days=v('dob')?DN(v('adm'))-DN(v('dob')):Math.round(mo*30.4375);const ga=n('ga');if(ga&&ga<37){const c=days-Math.round((40-ga)*7);if(c<1095.75)days=c}
+ let days=v('dob')?DN(v('adm'))-DN(v('dob')):Math.round(mo*30.4375);const d0=days;days=corr(days,gaDays(v('ga')));
  const fs=[0,1,2,3,4,5].map(i=>+v('fs'+i)||0),filled=fs.filter(Boolean).length;
- return{sex:v('sex'),mo:has?mo:null,days,kg:n('kg'),cm:n('ht'),pos:v('pos'),muac:n('muac'),oed:ck('ed'),dehyd:ck('deh'),kgNow:n('kgm'),fl:{drop:ck('rf1'),loss:ck('rf2'),gain:ck('rf3'),low:ck('rf4'),vis:ck('rf5'),muac:ck('rf6')},filled,fss:filled===6?fs.reduce((a,b)=>a+b):filled?null:n('fsum'),rr:n('rr'),sbp:n('sbp'),cons:v('cons')?v('cons')==='1':null,kg2:n('kg2'),kg2ok:ck('kg2ok')}}
+ return{sex:v('sex'),mo:has?mo:null,days,corr:days!==d0,kg:n('kg'),cm:n('ht'),pos:v('pos'),muac:n('muac'),oed:ck('ed'),dehyd:ck('deh'),kgNow:n('kgm'),fl:{drop:ck('rf1'),loss:ck('rf2'),gain:ck('rf3'),low:ck('rf4'),vis:ck('rf5'),muac:ck('rf6')},filled,fss:filled===6?fs.reduce((a,b)=>a+b):filled?null:n('fsum'),rr:n('rr'),sbp:n('sbp'),cons:v('cons')?v('cons')==='1':null,kg2:n('kg2'),kg2ok:ck('kg2ok')}}
 const zf=z=>z==null?'нет':(Math.abs(z)<.005?'0':(z<0?'−':'')+Math.abs(z).toFixed(2).replace('.',',')),pl=n=>n+(n===1?' балл':n>1&&n<5?' балла':' баллов'),dl=a=>'<dl>'+a.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+'</dl>',wn=a=>a.map(x=>`<p class="warn">${x}</p>`).join('');
 function go(n){S.st=n;save();steps();scrollTo(0,0)}
 function steps(){const k=kidData(),ok=k.sex&&k.mo!=null&&k.mo>=1&&k.mo<216&&k.days>=0,st=S.st||1;
@@ -523,7 +527,7 @@ function steps(){const k=kidData(),ok=k.sex&&k.mo!=null&&k.mo>=1&&k.mo<216&&k.da
  // блок 1
  if(!ok)$('r1').innerHTML='<h3>Блок 1</h3>'+need;else{const W=[],B1=[];
   if(R.bad)W.push(k.dehyd?'Масса недостоверна: блок 1 считается по росту. После регидратации взвесьте снова, исправьте массу и снимите отметку.':'Масса недостоверна: блок 1 считается по росту. Масса и ИМТ учитываются, только если даже с отёками они ниже −1.');
-  if(num($('ga').value)>0&&num($('ga').value)<37)W.push('Возраст недоношенного корректируют, пока скорректированный возраст меньше 3 лет.');if(R.over10)W.push('Старше 10 лет норм ВОЗ для массы к возрасту нет. Берутся рост и ИМТ.');
+  const g=gaDays($('ga').value.trim());if(Number.isNaN(g))B1.push('Срок гестации не распознан, возраст не корректируется. Введите недели от 22 до 42, например 31 или 31+6.');else if(g&&g<259)W.push(`Родился раньше ${g<224?32:37} недель: возраст корректируют, пока скорректированный меньше ${g<224?3:2} лет. ${k.corr?'Сейчас скорректирован.':'Сейчас берётся обычный возраст.'}`);if(R.over10)W.push('Старше 10 лет норм ВОЗ для массы к возрасту нет. Берутся рост и ИМТ.');
   if([R.z.h,R.z.b,R.z.w,R.z.wh].some(z=>z!=null&&Math.abs(z)>5))W.push('Z-score больше 5 по модулю. Проверьте рост, массу и возраст.');
   if(!$('dob').value){const key=d=>{const q=scale({...k,b4,days:k.days+d});return q.b1+'|'+q.flags.join()},edge=[10,20,30].some(d=>key(d)!==key(0));if(edge)B1.push('Балл или красный флаг зависит от точного возраста. Введите дату рождения.');else W.push('Возраст без даты рождения округлён до месяца, z-score может немного отличаться.')}
   if(!k.cm)W.push('Введите рост или длину тела.');if(!R.bad&&!k.kg)W.push('Введите массу.');
