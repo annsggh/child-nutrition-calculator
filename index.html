@@ -152,7 +152,7 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 <p class="dim">Масса недостоверна, если есть:</p><label class="ck" for="ed"><input type="checkbox" id="ed"><span>Отёки, асцит, диализ или задержка жидкости</span></label><label class="ck" for="deh"><input type="checkbox" id="deh"><span>Обезвоживание, диуретики или большой объём инфузий</span></label>
 <div id="kgmw" hidden><label for="kgm">Масса сегодня, с отёками, кг<input id="kgm" inputmode="decimal"></label></div><label class="ck" for="ob"><input type="checkbox" id="ob"><span>Ожирение</span></label></div>
 <div class="box"><h3>Красные флаги</h3><p class="dim">Низкие ИМТ, масса к росту и плечо отмечаются сами по измерениям. Остальное отметьте, если есть.</p>
-<label class="ck" for="rf1"><input type="checkbox" id="rf1"><span>Z-score снизился на 1 SD и более по прежним измерениям</span></label><label class="ck" for="rf2"><input type="checkbox" id="rf2"><span>Потеря более 7,5% массы до поступления</span></label><div id="f3l"><label class="ck" for="rf3"><input type="checkbox" id="rf3"><span>Прибавка массы за месяц не более 50% от нормы (до 2 лет)</span></label></div><label class="ck" for="rf4"><input type="checkbox" id="rf4"><span>Низкий рост может быть связан с нехваткой питания (учитывается при росте ниже −2 SD)</span></label><label class="ck" for="rf5"><input type="checkbox" id="rf5"><span>Видимое истощение или отёки, которые могут быть связаны с дефицитом питания</span></label><div id="f6l"><label class="ck" for="rf6"><input type="checkbox" id="rf6"><span>Окружность плеча ниже −2 SD по нормам для этого возраста (в калькуляторе таблица от 3 месяцев до 5 лет)</span></label></div></div></div>
+<label class="ck" for="rf1"><input type="checkbox" id="rf1"><span>Z-score снизился на 1 SD и более по прежним измерениям</span></label><label class="ck" for="rf2"><input type="checkbox" id="rf2"><span>Потеря более 7,5% массы до поступления</span></label><div id="f3l"><label class="ck" for="rf3"><input type="checkbox" id="rf3"><span>Прибавка массы за месяц не более 50% от нормы (до 2 лет)</span></label></div><label class="ck" for="rf4"><input type="checkbox" id="rf4"><span>Низкий рост может быть связан с нехваткой питания (учитывается при росте ниже −2 SD)</span></label><label class="ck" for="rf5"><input type="checkbox" id="rf5"><span>Видимое истощение или отёки, которые могут быть связаны с дефицитом питания</span></label><div id="f6l"><label class="ck" for="rf6"><input type="checkbox" id="rf6"><span>Окружность плеча ниже −2 SD для возраста. После 5 лет отметьте вручную по <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5541507/">нормам Mramba, 2017</a></span></label></div></div></div>
 <div class="stick"><div class="sum" id="r1" aria-live="polite"></div><div class="nx"><button class="go" data-next="2">Дальше: FSS</button></div></div></div></section>
 <section data-st="2" hidden><div class="two"><div class="box"><h3>Функциональный статус, FSS</h3><p class="dim">Состояние при поступлении с учётом возраста.</p><div class="chips"><button id="fsok">Все домены в норме</button></div><div id="fssl"></div>
 <label for="fsum">Если известна только сумма, 6–30<input id="fsum" inputmode="numeric"></label><label for="fpre">Сумма FSS до болезни, без баллов<input id="fpre" inputmode="numeric" placeholder="Если известна"></label></div>
@@ -324,7 +324,7 @@ const EQ={s:{m:[[59.5,-30],[22.7,504],[17.7,658]],f:[[58.3,-31],[20.3,486],[13.4
 const $=i=>document.getElementById(i);
 // Режим реанимации спрятан: шкала сейчас только для многопрофильного стационара. Вернуть: true.
 const ICU=false;document.querySelectorAll('.icu').forEach(e=>e.hidden=!ICU);
-const VER='1.7.0 от 26.12.2026';$('ver').textContent=VER;
+const VER='1.7.1 от 26.12.2026';$('ver').textContent=VER;
 const KEY='pit-kalk-1',FIELDS=['sex','ay','am','kg','ivk','ivp','ivk2','ivp2','fo','act','t','goal','fa','fu','dm','dob','adm','ga','ht','pos','muac','kgm',...[0,1,2,3,4,5].map(i=>'fs'+i),'fsum','fpre','rr','sbp','cons','cmp','less','kg2'],CHK=['ed','ob','full','np','js','ns','two','full2','deh','rf1','rf2','rf3','rf4','rf5','rf6','nc','kg2ok'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const num=v=>{v=String(v??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(v)?+v:NaN};
@@ -481,7 +481,7 @@ function scale(o){const fl=o.fl||{},bad=!!(o.oed||o.dehyd),mass=bad?(o.oed&&!o.d
  let v=null;if(!bad){if(z.h!=null&&z.b!=null&&(over10||z.w!=null))v=[z.w,z.h,z.b]}else if(z.h!=null)v=[z.h,...[z.w,z.b].filter(x=>x!=null&&x<-1)];
  R.worst=v?Math.min(...v.filter(x=>x!=null)):null;R.b1=v?zScore(R.worst):null;
  const F=(c,t)=>{if(c)R.flags.push(t)},lo=x=>x!=null&&x<-2;
- F(lo(z.b),'z-score ИМТ ниже −2');F(lo(z.wh),'z-score массы к росту ниже −2');F(lo(z.a)||fl.muac,'окружность плеча ниже −2 SD');F(fl.drop,'снижение z-score на 1 SD и более');
+ F(lo(z.b),'z-score ИМТ ниже −2');F(lo(z.wh),'z-score массы к росту ниже −2');F(lo(z.a)||fl.muac&&o.days>1856,'окружность плеча ниже −2 SD');F(fl.drop,'снижение z-score на 1 SD и более');
  F(fl.loss&&!bad,'потеря более 7,5% массы до поступления');F(fl.gain&&!bad&&o.mo<24,'прибавка массы не более 50% от нормы');F(fl.low&&lo(z.h),'рост ниже −2 SD, возможна нехватка питания');F(fl.vis,'видимое истощение или отёки из-за дефицита питания');
  R.b2=o.fss>=6&&o.fss<=30?fssScore(o.fss):null;
  const q=qband(o.mo);R.q=q;R.qs=q?[o.rr>0?o.rr>q[1]:null,o.sbp>0?o.sbp<q[2]:null,o.cons??null]:[null,null,null];R.qn=R.qs.filter(x=>x===true).length;R.b3=R.qs.includes(null)?null:R.qn;R.doctor=R.qn>=2;
@@ -490,7 +490,7 @@ function scale(o){const fl=o.fl||{},bad=!!(o.oed||o.dehyd),mass=bad?(o.oed&&!o.d
  if(o.kg2>0&&!bad&&o.kg2ok&&o.kg>0){const l=(o.kg-o.kg2)/o.kg*100,z2=o.cm>0?zall({sex:o.sex,days:o.days,kg:o.kg2,cm:o.cm,pos:o.pos}).b:null;R.dyn={loss:l,z2:r2(z2),drop:z2==null||Z.b==null?null:Z.b-z2,out:l>=2-1e-9};R.dyn.severe=R.dyn.out&&R.dyn.drop!=null&&R.dyn.drop>=.5-1e-9}
  const B=[R.b1,R.b2,R.b3,R.b4],sum=a=>a.reduce((x,y)=>x+(y||0),0),hi=R.flags.length||R.dyn&&R.dyn.out;
  R.miss=B.map((x,i)=>x==null?i+1:0).filter(Boolean);R.sum3=B.slice(0,3).includes(null)?null:sum(B.slice(0,3));R.sum=R.miss.length?null:sum(B);
- R.risk3=hi?2:R.sum3==null?null:Math.max(riskOf(R.sum3),bad?1:0);
+ R.risk3=hi?2:Math.max(riskOf(sum(B.slice(0,3))),R.sum3==null||bad?1:0);
  R.risk=hi?2:Math.max(riskOf(sum(B)),R.miss.length||bad?1:0);return R}
 /* ---------- врач ---------- */
 /* ---------- шкала: экран ---------- */
@@ -504,7 +504,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 function dob(){const b=$('dob').value,on=!!b;if(on&&!$('adm').value)$('adm').value=iso(new Date());$('ay').readOnly=$('am').readOnly=on;if(!on)return;const a=$('adm').value,d=DN(a)-DN(b);if(!(d>=0)){$('ay').value=$('am').value='';return}
  const [y,m,D]=b.split('-').map(Number),[Y,M,E]=a.split('-').map(Number),mo=(Y-y)*12+M-m-(E<D?1:0);$('ay').value=Math.floor(mo/12);$('am').value=mo%12}
 function kidData(){const v=i=>$(i).value.trim(),n=i=>{const x=num(v(i));return x>0?x:null},ck=i=>$(i).checked,mo=(num(v('ay'))||0)*12+(num(v('am'))||0),has=v('ay')!==''||v('am')!=='';
- let days=v('dob')?DN(v('adm'))-DN(v('dob')):Math.round(mo*30.4375);const ga=n('ga');if(ga&&ga<37)days-=Math.round((40-ga)*7);
+ let days=v('dob')?DN(v('adm'))-DN(v('dob')):Math.round(mo*30.4375);const ga=n('ga');if(ga&&ga<37){const c=days-Math.round((40-ga)*7);if(c<1095.75)days=c}
  const fs=[0,1,2,3,4,5].map(i=>+v('fs'+i)||0),filled=fs.filter(Boolean).length;
  return{sex:v('sex'),mo:has?mo:null,days,kg:n('kg'),cm:n('ht'),pos:v('pos'),muac:n('muac'),oed:ck('ed'),dehyd:ck('deh'),kgNow:n('kgm'),fl:{drop:ck('rf1'),loss:ck('rf2'),gain:ck('rf3'),low:ck('rf4'),vis:ck('rf5'),muac:ck('rf6')},filled,fss:filled===6?fs.reduce((a,b)=>a+b):filled?null:n('fsum'),rr:n('rr'),sbp:n('sbp'),cons:v('cons')?v('cons')==='1':null,kg2:n('kg2'),kg2ok:ck('kg2ok')}}
 const zf=z=>z==null?'нет':(Math.abs(z)<.005?'0':(z<0?'−':'')+Math.abs(z).toFixed(2).replace('.',',')),pl=n=>n+(n===1?' балл':n>1&&n<5?' балла':' баллов'),dl=a=>'<dl>'+a.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+'</dl>',wn=a=>a.map(x=>`<p class="warn">${x}</p>`).join('');
@@ -516,14 +516,14 @@ function steps(){const k=kidData(),ok=k.sex&&k.mo!=null&&k.mo>=1&&k.mo<216&&k.da
  for(let i=0;i<6;i++){const x=+$('fs'+i).value;$('fd'+i).textContent=x?FSS[i][1].split('|')[x-1]:''}
  const cv=$('cmp').value,lv=$('less').value,est=cv!==''&&lv!==''?Math.max(+cv,+lv):null,b4=B4&&B4.s!=null?B4.s:est,isEst=!(B4&&B4.s!=null)&&est!=null;
  $('esr').textContent=B4&&B4.s!=null?'Процент посчитан, поэтому эта оценка не используется.':est!=null?`Блок 4, оценочно: ${pl(est)}.`:'Нужны оба ответа.';
- $('kgmw').hidden=!k.oed||k.dehyd;$('rf2').disabled=$('rf3').disabled=k.oed||k.dehyd;$('f3l').hidden=k.mo!=null&&k.mo>=24;$('f6l').hidden=k.mo!=null&&k.days>=91&&k.days<=1856;
+ $('kgmw').hidden=!k.oed||k.dehyd;$('rf2').disabled=$('rf3').disabled=k.oed||k.dehyd;$('f3l').hidden=k.mo!=null&&k.mo>=24;$('f6l').hidden=k.mo!=null&&k.days<=1856;
  const R=ok?scale({...k,b4}):null;window.__last=R;
  const bs=R?[R.b1,R.b2,R.b3,R.b4]:[null,null,null,null];document.querySelectorAll('#steps button').forEach((b,i)=>{b.setAttribute('aria-current',i+1===st?'step':'false');b.querySelector('b').textContent=i<4?(bs[i]==null?'–':bs[i]+(i===3&&isEst?'*':'')):R&&R.sum!=null?R.sum:'–'});
  const need=!ok?'<p>Введите пол и возраст от 1 месяца до 18 лет.</p>':'';
  // блок 1
  if(!ok)$('r1').innerHTML='<h3>Блок 1</h3>'+need;else{const W=[];
   if(R.bad)W.push(k.dehyd?'Масса недостоверна: блок 1 считается по росту. После регидратации взвесьте снова, исправьте массу и снимите отметку.':'Масса недостоверна: блок 1 считается по росту. Масса и ИМТ учитываются, только если даже с отёками они ниже −1.');
-  if(R.over10)W.push('Старше 10 лет норм ВОЗ для массы к возрасту нет. Берутся рост и ИМТ.');
+  if(num($('ga').value)>0&&num($('ga').value)<37)W.push('Возраст недоношенного корректируют, пока скорректированный возраст меньше 3 лет.');if(R.over10)W.push('Старше 10 лет норм ВОЗ для массы к возрасту нет. Берутся рост и ИМТ.');
   if([R.z.h,R.z.b,R.z.w,R.z.wh].some(z=>z!=null&&Math.abs(z)>5))W.push('Z-score больше 5 по модулю. Проверьте рост, массу и возраст.');
   if(!$('dob').value)W.push('Возраст без даты рождения округлён до месяца, z-score может немного отличаться.');
   if(!k.cm)W.push('Введите рост или длину тела.');if(!R.bad&&!k.kg)W.push('Введите массу.');
@@ -541,7 +541,7 @@ function steps(){const k=kidData(),ok=k.sex&&k.mo!=null&&k.mo>=1&&k.mo<216&&k.da
  const D=R.dyn,dyn=D?[['Изменение массы',(D.loss>0?'−':D.loss<0?'+':'')+f2(Math.abs(D.loss))+'%'],['Z-score ИМТ сейчас',zf(D.z2)],['Снижение z-score ИМТ',D.drop==null?'нет роста':f2(D.drop)],['Ухудшение',D.severe?'есть, выраженное':D.out?'есть, '+(D.drop==null?'степень неизвестна':'умеренное'):'нет']]:[];
  $('dynr').innerHTML=D?dl(dyn)+(D.out?wn(['Действуйте как при высоком риске, не дожидаясь подтверждения. Взвесьте ещё раз следующим утром на тех же весах.']):''):`<p class="dim">${R.bad?'Масса при поступлении недостоверна, ухудшение не оценивают.':!k.kg2?'Введите новую массу. Рост и возраст берутся на день поступления.':!k.kg2ok?'Подтвердите, что новая масса достоверна.':'Введите массу при поступлении.'}</p>`;
  const act=['Обычный стол, контроль аппетита. Повторная оценка через 72 часа, затем раз в неделю.','Найти и устранить причину плохого питания, повторить дневник, взвешивать 2 раза в неделю, если масса достоверна.'+(b4>=2?' Нужна консультация диетолога.':' Консультация диетолога, если через 72 часа риск не снизился.')+' Повторная оценка через 72 часа, затем каждые 3 дня.','Полная оценка пищевого статуса и план нутритивной поддержки в течение 24 часов. При истощении или длительном голодании оценить риск рефидинг-синдрома. Повторная оценка через 72 часа, достоверная масса не реже чем через день.'];
- const rows=[...nm.map((t,i)=>[`${i+1}. ${t}`,c(bs[i])+(i===3&&isEst?' (оценочно)':'')])],adm='При поступлении, блоки 1–3: '+(R.sum3==null?'не посчитано':`${R.sum3} из 9, риск ${RISK[R.risk3]}`);
+ const rows=[...nm.map((t,i)=>[`${i+1}. ${t}`,c(bs[i])+(i===3&&isEst?' (оценочно)':'')])],adm='Предварительно, блоки 1–3: '+(R.sum3==null?(R.risk3===2?'сумма не готова, риск высокий':'сумма не готова, риск не ниже среднего'):`${R.sum3} из 9, риск ${RISK[R.risk3]}`);
  $('r5').innerHTML=`<div class="figs"><div><div class="big">${R.sum==null?'–':R.sum}</div><div>${R.sum==null?'итог ещё не готов':'баллов из 12'}</div></div><div><div class="big rk${R.risk}">${RISK[R.risk]}</div><div>${R.miss.length&&R.risk===1?'риск, не ниже':'риск'}</div></div></div>${why.length?`<p>${why.map(x=>x[0].toUpperCase()+x.slice(1)).join('. ')}.</p>`:''}${dl(rows)}<p>${adm}.</p>${wn(W)}<p>${act[R.risk]}</p><p class="dim">Шкала на пациентах не проверена и не заменяет решение врача. Если риск здесь ниже, чем по STRONGkids, объём помощи не уменьшают.</p>`;
  const plain=s=>s.replace(/<[^>]+>/g,'');scr=['Шкала риска недостаточности питания',`Возраст ${Math.floor(k.mo/12)} г. ${k.mo%12} мес., масса ${k.kg?f2(k.kg):'?'} кг, рост ${k.cm?f1(k.cm):'?'} см`,...rows.map(r=>r.join(': ')),adm,`Итог: ${R.sum==null?'не готов':R.sum+' из 12'}, риск ${R.miss.length&&R.risk===1?'не ниже среднего':RISK[R.risk]}`,...why,`Z-score: масса ${R.over10?'нет нормы':zf(R.z.w)}, рост ${zf(R.z.h)}, ИМТ ${zf(R.z.b)}`,...(k.fss?['Сумма FSS: '+k.fss]:[]),...($('fpre').value?['FSS до болезни: '+$('fpre').value]:[]),...(B4?[`Покрыто энергии: ${B4.t}`]:[]),...dyn.map(r=>r.join(': ')),...W.map(plain),'Шкала на пациентах не проверена. Версия '+VER].join('\n')}
 function doc(){energy();steps()}
