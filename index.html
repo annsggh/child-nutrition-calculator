@@ -143,7 +143,7 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 <div class="two"><section>
 <div class="dh"><h2>Расчёт для врача</h2><span id="dh" aria-hidden="true"></span></div><p class="dim">Расчёт приблизительный, на пациентах не проверен и не заменяет решение врача.</p>
 <div class="kid"><p id="kid"></p><button id="rst">Новый ребёнок</button></div>
-<div class="seg" role="group" aria-label="Отделение"><button id="mw">Обычное отделение</button><button id="mi">Реанимация</button></div>
+<div class="seg icu" role="group" aria-label="Отделение"><button id="mw">Обычное отделение</button><button id="mi">Реанимация</button></div>
 <div class="box"><h3>Дневник питания</h3><p id="src"></p>
 <label for="code">Сообщение от мамы<textarea id="code" rows="3" placeholder="Вставьте весь текст сообщения"></textarea></label>
 <p class="warn" id="cerr" hidden></p><div class="chips"><button id="load">Загрузить</button><button id="local">Взять с этого устройства</button></div>
@@ -179,8 +179,8 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 <p>Потребность для балла = основной обмен × активность × рост. Покрытие = полученная энергия ÷ потребность × 100. Если белковой еды почти не было, это отмечают, но балл не меняется.</p><p>Для плана питания потребность умножают на один, самый большой коэффициент из болезни, лихорадки (1,12 от 38 °C) и дефицита массы. Этот процент балла не даёт.</p><p>При скачке роста считают два варианта и берут больший: рост 1,2 с коэффициентом болезни или лихорадки, либо рост 1,02 с наибольшим коэффициентом, включая дефицит массы.</p><p>При тяжёлой инфекции и сепсисе 1,3 берут только после острой фазы. В острой фазе ориентир: основной обмен без коэффициентов.</p><p>Дневник повторяют на следующий день, если процент отличается от 75, 50 или 25 не больше чем на 5 пунктов или день был необычным. Балл ставят по среднему неокруглённых процентов за двое суток (предложение проекта).</p><p>При ДЦП с GMFCS IV–V нужна отдельная формула, её считает диетолог.</p>
 <table><thead><tr><th>Основной обмен, ккал</th><th>Шофилд</th><th>ВОЗ</th></tr></thead><tbody id="ft"></tbody></table>
 <p>На рост до года прибавляют 175 ккал в 0–3 месяца, 60 в 4–6 и 20 в 7–11 месяцев. С года умножают на 1,02, при скачке роста на 1,2.</p>
-<table><thead><tr><th>Балл</th><th>Отделение</th><th>Реанимация</th></tr></thead><tbody><tr><td>0</td><td>75% и больше</td><td>больше 66%</td></tr><tr><td>1</td><td>от 50 до менее 75%</td><td>от 33 до 66% включительно</td></tr><tr><td>2</td><td>от 25 до менее 50%</td><td>меньше 33%</td></tr><tr><td>3</td><td>меньше 25%</td><td>нет</td></tr></tbody></table>
-<p>В реанимации полученную энергию сравнивают с расходом покоя по Шофилду, без коэффициентов. Если к 72 часам питание не начато и получено меньше 33%, риск высокий при любой сумме.</p></div><div>
+<table><thead><tr><th>Балл</th><th>Покрытие</th><th class="icu">Реанимация</th></tr></thead><tbody><tr><td>0</td><td>75% и больше</td><td class="icu">больше 66%</td></tr><tr><td>1</td><td>от 50 до менее 75%</td><td class="icu">от 33 до 66% включительно</td></tr><tr><td>2</td><td>от 25 до менее 50%</td><td class="icu">меньше 33%</td></tr><tr><td>3</td><td>меньше 25%</td><td class="icu">нет</td></tr></tbody></table>
+<p class="icu">В реанимации полученную энергию сравнивают с расходом покоя по Шофилду, без коэффициентов. Если к 72 часам питание не начато и получено меньше 33%, риск высокий при любой сумме.</p></div><div>
 <h3 style="margin-top:0">Источники</h3><ul>
 <li>Проект шкалы скрининга, 2026, не опубликован: правило одного коэффициента и пороги баллов (экспертные).</li>
 <li><a href="https://nutritotal.com.br/pro/wp-content/uploads/2019/02/NP_ped_energia.pdf">ESPGHAN/ESPEN, 2018</a>: уравнения Шофилда, затраты на рост до года.</li>
@@ -304,7 +304,9 @@ const MEALS=['Завтрак','Обед','Полдник','Ужин','Перек
 const DIS=[['Инфекция лёгкая',1.1],['Инфекция средней тяжести',1.2],['Тяжёлая инфекция, сепсис, после острой фазы',1.3],['После операции',1.1],['Перелом',1.2],['Травма головы или множественная',1.3],['Ожоги небольшие',1.25],['Ожоги около 40% поверхности',1.5],['Ожоги значительно больше 40%',2],['Дефицит массы от 10 до 20%',1.1],['Дефицит массы от 20 до 30%',1.2],['Дефицит массы более 30%',1.3]];
 const EQ={s:{m:[[59.5,-30],[22.7,504],[17.7,658]],f:[[58.3,-31],[20.3,486],[13.4,692]]},w:{m:[[60.9,-54],[22.7,495],[17.5,651]],f:[[61,-51],[22.5,499],[12.2,746]]}};
 const $=i=>document.getElementById(i);
-const VER='1.6.0 от 26.12.2026';$('ver').textContent=VER;
+// Режим реанимации спрятан: шкала сейчас только для многопрофильного стационара. Вернуть: true.
+const ICU=false;document.querySelectorAll('.icu').forEach(e=>e.hidden=!ICU);
+const VER='1.6.1 от 26.12.2026';$('ver').textContent=VER;
 const KEY='pit-kalk-1',FIELDS=['sex','ay','am','kg','ivk','ivp','ivk2','ivp2','fo','act','t','goal','fa','fu','dm'],CHK=['ed','ob','full','np','js','ns','two','full2'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const num=v=>{v=String(v??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(v)?+v:NaN};
@@ -441,7 +443,7 @@ $('dis').innerHTML=DIS.map((d,i)=>`<label class="ck" for="d${i}"><input type="ch
 {const s=(a,b)=>`${String(a).replace('.',',')}М ${b<0?'−':'+'} ${Math.abs(b)}`;$('ft').innerHTML=['До 3 лет','3–10 лет','10–18 лет'].flatMap((n,i)=>['m','f'].map(x=>`<tr><td>${n}, ${x==='m'?'мальчики':'девочки'}</td><td>${s(...EQ.s[x][i])}</td><td>${s(...EQ.w[x][i])}</td></tr>`)).join('')}
 let report='';
 function doc(){
- const icu=S.icu,D=S.dx||(S.loc?S:{e:[],d:null,br:false}),v=i=>$(i).value,two=!icu&&$('two').checked,D2=two?S.dx2:null,T1=total(D.e),T2=D2?total(D2.e):null;
+ const icu=ICU&&S.icu,D=S.dx||(S.loc?S:{e:[],d:null,br:false}),v=i=>$(i).value,two=!icu&&$('two').checked,D2=two?S.dx2:null,T1=total(D.e),T2=D2?total(D2.e):null;
  const T=T2?{k:(T1.k+T2.k)/2,p:(T1.p+T2.p)/2,u:T1.u||T2.u}:T1,desc=(x,t)=>`${x.d?x.d+': ':''}записей ${x.e.length}, ${f0(t.k)} ккал, белок ${t.u?'не меньше ':''}${f0(t.p)} г.`;
  $('twob').hidden=icu;$('day2').hidden=!two;$('src2').textContent=D2?(D2.c?`Код ребёнка: ${D2.c}. `:'')+'Загружен. '+desc(D2,T2):'Второй дневник ещё не загружен.';$('npl').textContent='Белковой еды почти не было'+(two?' за оба дня':'');
  $('mw').setAttribute('aria-pressed',!icu);$('mi').setAttribute('aria-pressed',icu);$('ward').hidden=$('mulw').hidden=icu;$('goall').hidden=$('nsl').hidden=!icu;
