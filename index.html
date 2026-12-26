@@ -324,7 +324,7 @@ const EQ={s:{m:[[59.5,-30],[22.7,504],[17.7,658]],f:[[58.3,-31],[20.3,486],[13.4
 const $=i=>document.getElementById(i);
 // Режим реанимации спрятан: шкала сейчас только для многопрофильного стационара. Вернуть: true.
 const ICU=false;document.querySelectorAll('.icu').forEach(e=>e.hidden=!ICU);
-const VER='1.7.1 от 26.12.2026';$('ver').textContent=VER;
+const VER='1.7.2 от 26.12.2026';$('ver').textContent=VER;
 const KEY='pit-kalk-1',FIELDS=['sex','ay','am','kg','ivk','ivp','ivk2','ivp2','fo','act','t','goal','fa','fu','dm','dob','adm','ga','ht','pos','muac','kgm',...[0,1,2,3,4,5].map(i=>'fs'+i),'fsum','fpre','rr','sbp','cons','cmp','less','kg2'],CHK=['ed','ob','full','np','js','ns','two','full2','deh','rf1','rf2','rf3','rf4','rf5','rf6','nc','kg2ok'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const num=v=>{v=String(v??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(v)?+v:NaN};
@@ -521,14 +521,14 @@ function steps(){const k=kidData(),ok=k.sex&&k.mo!=null&&k.mo>=1&&k.mo<216&&k.da
  const bs=R?[R.b1,R.b2,R.b3,R.b4]:[null,null,null,null];document.querySelectorAll('#steps button').forEach((b,i)=>{b.setAttribute('aria-current',i+1===st?'step':'false');b.querySelector('b').textContent=i<4?(bs[i]==null?'–':bs[i]+(i===3&&isEst?'*':'')):R&&R.sum!=null?R.sum:'–'});
  const need=!ok?'<p>Введите пол и возраст от 1 месяца до 18 лет.</p>':'';
  // блок 1
- if(!ok)$('r1').innerHTML='<h3>Блок 1</h3>'+need;else{const W=[];
+ if(!ok)$('r1').innerHTML='<h3>Блок 1</h3>'+need;else{const W=[],B1=[];
   if(R.bad)W.push(k.dehyd?'Масса недостоверна: блок 1 считается по росту. После регидратации взвесьте снова, исправьте массу и снимите отметку.':'Масса недостоверна: блок 1 считается по росту. Масса и ИМТ учитываются, только если даже с отёками они ниже −1.');
   if(num($('ga').value)>0&&num($('ga').value)<37)W.push('Возраст недоношенного корректируют, пока скорректированный возраст меньше 3 лет.');if(R.over10)W.push('Старше 10 лет норм ВОЗ для массы к возрасту нет. Берутся рост и ИМТ.');
   if([R.z.h,R.z.b,R.z.w,R.z.wh].some(z=>z!=null&&Math.abs(z)>5))W.push('Z-score больше 5 по модулю. Проверьте рост, массу и возраст.');
-  if(!$('dob').value)W.push('Возраст без даты рождения округлён до месяца, z-score может немного отличаться.');
+  if(!$('dob').value){const key=d=>{const q=scale({...k,b4,days:k.days+d});return q.b1+'|'+q.flags.join()},edge=[10,20,30].some(d=>key(d)!==key(0));if(edge)B1.push('Балл или красный флаг зависит от точного возраста. Введите дату рождения.');else W.push('Возраст без даты рождения округлён до месяца, z-score может немного отличаться.')}
   if(!k.cm)W.push('Введите рост или длину тела.');if(!R.bad&&!k.kg)W.push('Введите массу.');
   const m=R.Z.med&&!R.bad&&k.kg?[['Медианная масса для роста',f1(R.Z.med)+' кг'],['Дефицит массы',R.Z.med>k.kg?f0((R.Z.med-k.kg)/R.Z.med*100)+'%':'нет']]:[];
-  $('r1').innerHTML=(R.b1!=null?`<div class="big">${R.b1}</div><div>балл за блок 1, худший z-score ${zf(R.worst)}</div>`:'<h3>Блок 1 не заполнен</h3>')+dl([['Масса к возрасту',R.over10?'нет нормы':zf(R.z.w)],['Рост к возрасту',zf(R.z.h)],['ИМТ к возрасту',zf(R.z.b)],...(k.days<=1856?[['Масса к росту, без баллов',zf(R.z.wh)],['Плечо к возрасту, без баллов',zf(R.z.a)]]:[]),...m])+(R.flags.length?`<p class="warn"><b>Красный флаг:</b> ${R.flags.join('; ')}. Риск высокий при любой сумме.</p>`:'')+W.map(x=>`<p class="dim">${x}</p>`).join('')}
+  $('r1').innerHTML=(R.b1!=null?`<div class="big">${R.b1}</div><div>балл за блок 1, худший z-score ${zf(R.worst)}</div>`:'<h3>Блок 1 не заполнен</h3>')+dl([['Масса к возрасту',R.over10?'нет нормы':zf(R.z.w)],['Рост к возрасту',zf(R.z.h)],['ИМТ к возрасту',zf(R.z.b)],...(k.days<=1856?[['Масса к росту, без баллов',zf(R.z.wh)],['Плечо к возрасту, без баллов',zf(R.z.a)]]:[]),...m])+(R.flags.length?`<p class="warn"><b>Красный флаг:</b> ${R.flags.join('; ')}. Риск высокий при любой сумме.</p>`:'')+wn(B1)+W.map(x=>`<p class="dim">${x}</p>`).join('')}
  // блок 2
  $('r2').innerHTML=(k.fss>=6&&k.fss<=30?`<div class="big">${fssScore(k.fss)}</div><div>балл за блок 2, сумма FSS ${k.fss}</div>`:`<h3>Блок 2 не заполнен</h3><p>${k.filled?`Заполнено доменов: ${k.filled} из 6.`:'Выберите шесть доменов или введите готовую сумму.'}</p>`);
  // блок 3
