@@ -1,6 +1,6 @@
 // Работа без интернета. Дневник лежит в localStorage (ключ pit-kalk-1), кэш его не трогает.
 // Номер версии подставляет build.py: при каждом изменении он обязан вырасти.
-const CACHE='pit-kalk-1.5.0';
+const CACHE='pit-kalk-1.6.0';
 const FILES=['./','index.html','pwa.js','manifest.webmanifest','fonts/nunito-cyrillic.woff2','fonts/nunito-latin.woff2','img/girl.webp','img/boy.webp','img/girl-head.webp','img/boy-head.webp','img/girl-joy.webp','img/boy-joy.webp','img/girl-joy-head.webp','img/boy-joy-head.webp','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pit-kalk-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
