@@ -324,7 +324,7 @@ const EQ={s:{m:[[59.5,-30],[22.7,504],[17.7,658]],f:[[58.3,-31],[20.3,486],[13.4
 const $=i=>document.getElementById(i);
 // Режим реанимации спрятан: шкала сейчас только для многопрофильного стационара. Вернуть: true.
 const ICU=false;document.querySelectorAll('.icu').forEach(e=>e.hidden=!ICU);
-const VER='1.7.3 от 26.12.2026';$('ver').textContent=VER;
+const VER='1.7.4 от 26.12.2026';$('ver').textContent=VER;
 const KEY='pit-kalk-1',FIELDS=['sex','ay','am','kg','ivk','ivp','ivk2','ivp2','fo','act','t','goal','fa','fu','dm','dob','adm','ga','ht','pos','muac','kgm',...[0,1,2,3,4,5].map(i=>'fs'+i),'fsum','fpre','rr','sbp','cons','cmp','less','kg2'],CHK=['ed','ob','full','np','js','ns','two','full2','deh','rf1','rf2','rf3','rf4','rf5','rf6','nc','kg2ok'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const num=v=>{v=String(v??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(v)?+v:NaN};
@@ -347,7 +347,7 @@ function score(p){return p>=75?0:p>=50?1:p>=25?2:3}
 function scoreIcu(p){return p>66?0:p>=33?1:2}
 function ft(t){return t>=41?1.4:t>=40?1.3:t>=39?1.2:t>38?1.1:1}
 function total(e){let k=0,p=0,u=false;for(const x of e){k+=x.k*x.g/100;if(x.p==null){if(x.g)u=true}else p+=x.p*x.g/100}return{k,p,u}}
-window.__calc={corr:(d,g)=>corr(d,g),gaDays:s=>gaDays(s),scale:o=>scale(o),zall:o=>zall(o),qband:x=>qband(x),zScore:x=>zScore(x),fssScore:x=>fssScore(x),riskOf:x=>riskOf(x),hashes:()=>FOODS.map(x=>hash(x.n)),message,parse,set:o=>Object.assign(S,o),FOODS,plan,repeat,grow,bmr,growth,illness,need,score,scoreIcu,ft,total};
+window.__calc={early:o=>early(o),corr:(d,g)=>corr(d,g),gaDays:s=>gaDays(s),scale:o=>scale(o),zall:o=>zall(o),qband:x=>qband(x),zScore:x=>zScore(x),fssScore:x=>fssScore(x),riskOf:x=>riskOf(x),hashes:()=>FOODS.map(x=>hash(x.n)),message,parse,set:o=>Object.assign(S,o),FOODS,plan,repeat,grow,bmr,growth,illness,need,score,scoreIcu,ft,total};
 
 /* ---------- хранение ---------- */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
@@ -507,23 +507,29 @@ function dob(){const b=$('dob').value,on=!!b;if(on&&!$('adm').value)$('adm').val
 const gaDays=s=>{if(!s)return null;const m=/^(\d\d)(?:\s*\+\s*([0-6]))?$/.exec(s);return m&&+m[1]>=22&&+m[1]<=42?m[1]*7+ +(m[2]||0):NaN};
 // Недоношенные: скорректированный возраст, пока он меньше 3 лет (родился раньше 32 недель) или 2 лет (32–36 недель включительно).
 function corr(days,g){if(g==null||!(g<259))return days;const c=days-(280-g);return c<(g<224?1095.75:730.5)?c:days}
+// Шкала начинается с 1 месяца, у недоношенных (раньше 37 недель) после календарного месяца от предполагаемого срока родов, 40 недель. Возвращает '' или готовое сообщение.
+function early(o){const pre=o.g!=null&&o.g<259,back=pre?280-o.g:0,tail=' До этого питание оценивает неонатолог или лечащий врач по правилам отделения.',what=(pre?'скорректированный возраст':'возраст')+' меньше 1 месяца';
+ if(o.dob){const b=new Date((DN(o.dob)+back)*864e5),y=b.getUTCFullYear(),m=b.getUTCMonth()+1,s=new Date(Date.UTC(y,m,Math.min(b.getUTCDate(),new Date(Date.UTC(y,m+1,0)).getUTCDate())));
+  return DN(o.adm)<s/864e5?`Шкалу пока не применяют: ${what}. Применять можно с ${s.toISOString().slice(0,10).split('-').reverse().join('.')}.${tail}`:''}
+ if(o.mo==null)return'';const left=30-(Math.round(o.mo*30.4375)-back);
+ return left>0?`Шкалу пока не применяют: ${what}. ${pre?`Применять можно примерно через ${Math.ceil(left/7)} нед. Введите дату рождения, чтобы узнать день.`:'Введите дату рождения, чтобы узнать, с какого дня её применять.'}${tail}`:''}
 function kidData(){const v=i=>$(i).value.trim(),n=i=>{const x=num(v(i));return x>0?x:null},ck=i=>$(i).checked,mo=(num(v('ay'))||0)*12+(num(v('am'))||0),has=v('ay')!==''||v('am')!=='';
  let days=v('dob')?DN(v('adm'))-DN(v('dob')):Math.round(mo*30.4375);const d0=days;days=corr(days,gaDays(v('ga')));
  const fs=[0,1,2,3,4,5].map(i=>+v('fs'+i)||0),filled=fs.filter(Boolean).length;
- return{sex:v('sex'),mo:has?mo:null,days,corr:days!==d0,kg:n('kg'),cm:n('ht'),pos:v('pos'),muac:n('muac'),oed:ck('ed'),dehyd:ck('deh'),kgNow:n('kgm'),fl:{drop:ck('rf1'),loss:ck('rf2'),gain:ck('rf3'),low:ck('rf4'),vis:ck('rf5'),muac:ck('rf6')},filled,fss:filled===6?fs.reduce((a,b)=>a+b):filled?null:n('fsum'),rr:n('rr'),sbp:n('sbp'),cons:v('cons')?v('cons')==='1':null,kg2:n('kg2'),kg2ok:ck('kg2ok')}}
+ return{early:early({dob:v('dob'),adm:v('adm'),mo:has?mo:null,g:gaDays(v('ga'))}),sex:v('sex'),mo:has?mo:null,days,corr:days!==d0,kg:n('kg'),cm:n('ht'),pos:v('pos'),muac:n('muac'),oed:ck('ed'),dehyd:ck('deh'),kgNow:n('kgm'),fl:{drop:ck('rf1'),loss:ck('rf2'),gain:ck('rf3'),low:ck('rf4'),vis:ck('rf5'),muac:ck('rf6')},filled,fss:filled===6?fs.reduce((a,b)=>a+b):filled?null:n('fsum'),rr:n('rr'),sbp:n('sbp'),cons:v('cons')?v('cons')==='1':null,kg2:n('kg2'),kg2ok:ck('kg2ok')}}
 const zf=z=>z==null?'нет':(Math.abs(z)<.005?'0':(z<0?'−':'')+Math.abs(z).toFixed(2).replace('.',',')),pl=n=>n+(n===1?' балл':n>1&&n<5?' балла':' баллов'),dl=a=>'<dl>'+a.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+'</dl>',wn=a=>a.map(x=>`<p class="warn">${x}</p>`).join('');
 function go(n){S.st=n;save();steps();scrollTo(0,0)}
-function steps(){const k=kidData(),ok=k.sex&&k.mo!=null&&k.mo>=1&&k.mo<216&&k.days>=0,st=S.st||1;
+function steps(){const k=kidData(),ok=k.sex&&k.mo!=null&&k.mo>=1&&k.mo<216&&k.days>=0&&!k.early,st=S.st||1;
  document.querySelectorAll('[data-st]').forEach(e=>e.hidden=+e.dataset.st!==st);
  // блок 4: процент, а если его нет, оценка по составу еды
  const col=k.mo<6||(k.mo<8&&$('nc').checked)?'c':k.mo<24?'b':'a';$('ncl').hidden=!(k.mo>=6&&k.mo<8);if($('cmp').dataset.c!==col){const old=S.f.cmp||'';$('cmp').dataset.c=col;$('cmp').innerHTML='<option value="">Не оценивали</option>'+CMP[col].map((t,i)=>`<option value="${i}">${t}</option>`).join('');$('cmp').value=old}
  for(let i=0;i<6;i++){const x=+$('fs'+i).value;$('fd'+i).textContent=x?FSS[i][1].split('|')[x-1]:''}
  const cv=$('cmp').value,lv=$('less').value,est=cv!==''&&lv!==''?Math.max(+cv,+lv):null,b4=B4&&B4.s!=null?B4.s:est,isEst=!(B4&&B4.s!=null)&&est!=null;
- $('esr').textContent=B4&&B4.s!=null?'Процент посчитан, поэтому эта оценка не используется.':est!=null?`Блок 4, оценочно: ${pl(est)}.`:'Нужны оба ответа.';
+ $('esr').textContent=k.early||(B4&&B4.s!=null?'Процент посчитан, поэтому эта оценка не используется.':est!=null?`Блок 4, оценочно: ${pl(est)}.`:'Нужны оба ответа.');
  $('kgmw').hidden=!k.oed||k.dehyd;$('rf2').disabled=$('rf3').disabled=k.oed||k.dehyd;$('f3l').hidden=k.mo!=null&&k.mo>=24;$('f6l').hidden=k.mo!=null&&k.days<=1856;
  const R=ok?scale({...k,b4}):null;window.__last=R;
  const bs=R?[R.b1,R.b2,R.b3,R.b4]:[null,null,null,null];document.querySelectorAll('#steps button').forEach((b,i)=>{b.setAttribute('aria-current',i+1===st?'step':'false');b.querySelector('b').textContent=i<4?(bs[i]==null?'–':bs[i]+(i===3&&isEst?'*':'')):R&&R.sum!=null?R.sum:'–'});
- const need=!ok?'<p>Введите пол и возраст от 1 месяца до 18 лет.</p>':'';
+ const need=k.early?`<p class="warn">${k.early}</p>`:!ok?'<p>Введите пол и возраст от 1 месяца до 18 лет.</p>':'';
  // блок 1
  if(!ok)$('r1').innerHTML='<h3>Блок 1</h3>'+need;else{const W=[],B1=[];
   if(R.bad)W.push(k.dehyd?'Масса недостоверна: блок 1 считается по росту. После регидратации взвесьте снова, исправьте массу и снимите отметку.':'Масса недостоверна: блок 1 считается по росту. Масса и ИМТ учитываются, только если даже с отёками они ниже −1.');
@@ -534,11 +540,11 @@ function steps(){const k=kidData(),ok=k.sex&&k.mo!=null&&k.mo>=1&&k.mo<216&&k.da
   const m=R.Z.med&&!R.bad&&k.kg?[['Медианная масса для роста',f1(R.Z.med)+' кг'],['Дефицит массы',R.Z.med>k.kg?f0((R.Z.med-k.kg)/R.Z.med*100)+'%':'нет']]:[];
   $('r1').innerHTML=(R.b1!=null?`<div class="big">${R.b1}</div><div>балл за блок 1, худший z-score ${zf(R.worst)}</div>`:'<h3>Блок 1 не заполнен</h3>')+dl([['Масса к возрасту',R.over10?'нет нормы':zf(R.z.w)],['Рост к возрасту',zf(R.z.h)],['ИМТ к возрасту',zf(R.z.b)],...(k.days<=1856?[['Масса к росту, без баллов',zf(R.z.wh)],['Плечо к возрасту, без баллов',zf(R.z.a)]]:[]),...m])+(R.flags.length?`<p class="warn"><b>Красный флаг:</b> ${R.flags.join('; ')}. Риск высокий при любой сумме.</p>`:'')+wn(B1)+W.map(x=>`<p class="dim">${x}</p>`).join('')}
  // блок 2
- $('r2').innerHTML=(k.fss>=6&&k.fss<=30?`<div class="big">${fssScore(k.fss)}</div><div>балл за блок 2, сумма FSS ${k.fss}</div>`:`<h3>Блок 2 не заполнен</h3><p>${k.filled?`Заполнено доменов: ${k.filled} из 6.`:'Выберите шесть доменов или введите готовую сумму.'}</p>`);
+ $('r2').innerHTML=k.early?'<h3>Блок 2</h3>'+need:(k.fss>=6&&k.fss<=30?`<div class="big">${fssScore(k.fss)}</div><div>балл за блок 2, сумма FSS ${k.fss}</div>`:`<h3>Блок 2 не заполнен</h3><p>${k.filled?`Заполнено доменов: ${k.filled} из 6.`:'Выберите шесть доменов или введите готовую сумму.'}</p>`);
  // блок 3
  if(!ok)$('r3').innerHTML='<h3>Блок 3</h3>'+need;else{const t=x=>x==null?'не заполнено':x?'да, 1 балл':'нет';$('r3').innerHTML=(R.b3!=null?`<div class="big">${R.b3}</div><div>балл за блок 3</div>`:'<h3>Блок 3 не заполнен</h3>')+dl([[`Дыхание чаще ${R.q[1]} в минуту`,t(R.qs[0])],[`Давление ниже ${R.q[2]} мм рт. ст.`,t(R.qs[1])],['Сознание изменено',t(R.qs[2])]])+`<p class="dim">Границы для возраста: ${R.q[3]}. Отклонённый показатель перемерьте, когда ребёнок спокоен.</p>`+(R.doctor?'<p class="warn"><b>Сразу позовите врача:</b> два признака или больше.</p>':'')}
  // итог
- scr='';$('rc5').disabled=!ok;if(!ok){$('r5').innerHTML='<h3>Итог</h3>'+need;return}
+ scr='';$('rc5').disabled=!ok;if(!ok){$('dynr').innerHTML='';$('r5').innerHTML='<h3>Итог</h3>'+need;return}
  const nm=['Физическое развитие','Функциональный статус, FSS','Тяжесть состояния, qSOFA','Покрытие потребности в энергии'],c=x=>x==null?'не заполнен':x,W=[];
  const why=[];if(R.flags.length)why.push('красный флаг: '+R.flags.join('; '));if(R.dyn&&R.dyn.out)why.push('потеря 2% массы и более в стационаре');if(!why.length){if(R.miss.length)why.push('не заполнено: '+R.miss.map(i=>'блок '+i).join(', ')+'. Пустой блок не считается нулём, поэтому риск не ниже среднего');if(R.bad)why.push('масса недостоверна, поэтому риск не ниже среднего')}
  if(R.doctor)W.push('<b>Сразу позовите врача:</b> 2 или 3 балла за блок 3.');if(isEst)W.push('Блок 4 поставлен оценочно, по составу еды.');if($('np').checked)W.push('Белковой еды почти не было. Балл это не меняет, сообщите диетологу.');
@@ -564,7 +570,7 @@ function energy(){B4=null;
  $('kgl').textContent=$('ed').checked?'Масса до отёков, кг':'Масса, кг';
  const y=v('ay').trim()===''?0:num(v('ay')),m=v('am').trim()===''?0:num(v('am')),mo=y*12+m,kg=num(v('kg')),sex=v('sex'),need1=[];
  if(!sex)need1.push('пол');if(!(v('ay').trim()||v('am').trim()))need1.push('возраст');if(!(kg>0))need1.push('массу');
- let err='';if(!Number.isInteger(y)||!Number.isInteger(m)||m>11)err='Возраст: целые годы и от 0 до 11 месяцев.';else if(!need1.includes('возраст')&&(mo<1||mo>=216))err='Шкала рассчитана на возраст от 1 месяца до 18 лет.';
+ let err='';if(!Number.isInteger(y)||!Number.isInteger(m)||m>11)err='Возраст: целые годы и от 0 до 11 месяцев.';else if(!need1.includes('возраст')&&kidData().early)err=kidData().early;else if(!need1.includes('возраст')&&(mo<1||mo>=216))err='Шкала рассчитана на возраст от 1 месяца до 18 лет.';
  const opt=(i,n,h)=>{if(v(i).trim()==='')return 0;const x=num(v(i));if(!(x<=h))err=err||n+': проверьте число.';return x},iv1=opt('ivk','Внутривенная энергия',8000),ip1=opt('ivp','Внутривенный белок',400),iv2=D2?opt('ivk2','Внутривенная энергия за вторые сутки',8000):0,ip2=D2?opt('ivp2','Внутривенный белок за вторые сутки',400):0,ivk=D2?(iv1+iv2)/2:iv1,ivp=D2?(ip1+ip2)/2:ip1,goal=icu?opt('goal','Назначенная цель',8000):0;
  let t=v('t').trim()===''?36.6:num(v('t'));if(!icu&&!(t>=34&&t<=43)){err=err||'Температура: число от 34 до 43.'}
  report='';$('mul').textContent='';$('rc').disabled=true;
@@ -605,7 +611,7 @@ new MutationObserver(mini).observe($('r'),{childList:true});$('mini').onclick=()
 const hasKid=()=>!!(S.dx||S.dx2||S.dz.length||FIELDS.some(k=>S.f[k]&&!['fo','act','fa','fu','dm','adm'].includes(k))||CHK.some(k=>S.f[k]));
 function who(){const f=S.f,c=(S.dx&&S.dx.c)||(S.dx2&&S.dx2.c),a=[c?'код '+c:'код не указан'];if(f.ay||f.am)a.push('возраст '+[f.ay&&f.ay+' г.',f.am&&f.am+' мес.'].filter(Boolean).join(' '));if(f.kg)a.push('масса '+f.kg+' кг');return a.join(', ')}
 const when=()=>S.at?new Date(S.at).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'раньше';
-function kid(){$('kid').textContent=hasKid()?`Сейчас открыт ребёнок: ${who()}. Введено: ${when()}.`:'Данные ребёнка не введены. Они хранятся только на этом устройстве, другие их не видят.';$('rst').hidden=!hasKid()}
+function kid(){$('kid').textContent=hasKid()?`Сейчас открыт ребёнок: ${who()}. Введено: ${when()}.`.replace('..','.'):'Данные ребёнка не введены. Они хранятся только на этом устройстве, другие их не видят.';$('rst').hidden=!hasKid()}
 let seen=false;function oldKid(){if(!isV()||seen)return;seen=true;if(hasKid())question('Это тот же ребёнок?',`Остались данные прошлого расчёта: ${who()}. Введено: ${when()}.`,'Новый ребёнок','Тот же, продолжить',n=>{if(n===1)newKid()})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;oldDay();if(Date.now()-S.at>36e5){seen=false;oldKid()}});
 function newKid(){const o={f:S.f,dz:S.dz,dx:S.dx,dx2:S.dx2,at:S.at,loc:S.loc};S.dz=[];S.dx=S.dx2=null;S.loc=false;S.f={};for(const i of FIELDS){const e=$(i);if(e.tagName==='SELECT')e.selectedIndex=Math.max(0,[...e.options].findIndex(x=>x.defaultSelected));else e.value=''}for(const i of CHK)$(i).checked=false;document.querySelectorAll('[data-d]').forEach(x=>x.checked=false);$('code').value=$('code2').value=$('rcs').textContent=$('rcs5').textContent='';S.st=1;$('cerr').hidden=$('cerr2').hidden=true;keep();toast('Данные ребёнка очищены',()=>{Object.assign(S,o);fill();save();doc()})}
