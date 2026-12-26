@@ -48,6 +48,7 @@ nav button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--c
 .tot{position:relative;background:var(--sun);color:#3a2a05;display:flex;justify-content:center;align-items:baseline;gap:8px 26px;flex-wrap:wrap;padding:12px 16px 14px;margin-top:-2px}
 .tot b{font-size:38px;line-height:1;font-weight:900}.tot span span{font-weight:800}.tot small{flex-basis:100%;text-align:center;font-size:14px;font-weight:600}
 .say{position:absolute;left:max(14px,calc(50% - 262px));top:10px;width:min(39%,190px);background:#fff;color:#23374d;border-radius:20px;padding:10px 13px;font-weight:800;font-size:16px;line-height:1.25}
+.who{position:absolute;right:max(6px,calc(50% - 274px));bottom:4px;display:flex;gap:6px}.who button{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;overflow:hidden;background:#8ddbea;border:3px solid #fff;opacity:.72}.who button[aria-pressed=true]{border-color:#c2410c;opacity:1}.who img{display:block;width:100%;height:100%;object-fit:cover}
 .say::after{content:"";position:absolute;right:-9px;bottom:16px;border:8px solid transparent;border-left-color:#fff;border-right:0}
 .body{padding:18px max(16px,3vw) 24px}
 .meal{background:var(--card);border-radius:26px;margin-bottom:12px;padding:10px;box-shadow:0 2px 0 var(--line)}
@@ -60,6 +61,7 @@ nav button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--c
 .mh+.it{margin-top:8px}.it .pic{width:44px;height:44px;border-radius:14px}.it small{font-size:15px;font-weight:600;color:var(--dim);display:block;margin-top:2px}
 .it>svg{margin-left:auto;width:20px;flex:none;color:var(--dim)}
 .more{background:var(--card);border-radius:26px;padding:4px 18px;margin-top:16px;box-shadow:0 2px 0 var(--line)}
+.via{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.via>*{min-height:56px;border-radius:20px;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none}.via>[hidden]{display:none}.via button{grid-column:1/-1}.via a{color:#fff;background:#1a6fa8}#mx{background:#5a3fc0}
 #bar{position:sticky;bottom:0;padding:10px 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 22%);display:flex;gap:10px}
 #bar button{flex:1;min-height:58px;font-size:18px;border-radius:22px}
 /* шторка */
@@ -115,26 +117,17 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 <nav role="tablist"><button role="tab" id="t-mama">Дневник</button><button role="tab" id="t-vrach">Врачу</button></nav><span id="inst" hidden><button id="ib">Установить</button></span></div></header>
 <div class="w" style="background:var(--sky);max-width:none"><p class="warn" id="upd" hidden>Вышла новая версия расчёта. <button id="ub" style="margin-left:8px">Обновить</button></p>
 <p id="ih" class="warn" hidden></p></div>
-<main id="mama"><section class="hero"><div class="pin"><div style="position:relative"><svg class="scene" viewBox="0 0 400 268" role="img" aria-label="Ёжик сидит за столом перед тарелкой">
+<main id="mama"><section class="hero"><div class="pin"><div style="position:relative"><svg class="scene" viewBox="0 0 400 268" role="img" aria-label="Лисёнок сидит за столом перед тарелкой">
 <circle cx="352" cy="42" r="25" fill="#ffd24a"/><path d="M0 178c60-46 130-44 190-14 70-40 150-34 210 4v100H0z" fill="light-dark(#a5d977,#2f6b4c)"/><path d="M0 206c90-34 260-34 400 0v62H0z" fill="light-dark(#86c65c,#275a40)"/>
 <g fill="#fff" opacity=".85"><ellipse cx="300" cy="66" rx="22" ry="9"/><ellipse cx="316" cy="59" rx="15" ry="10"/></g>
-<g id="hog"><g transform="translate(248 128)"><path d="M-62 60c-6 60 0 90 0 90H62s6-40 0-90z" fill="#8a5c42"/><path d="M-40 58h80c14 30 8 70 0 80h-80c-8-10-14-50 0-80z" fill="#fff"/><path d="M-40 58c20 22 60 22 80 0l3 9c-22 24-64 24-86 0z" fill="#e4503a"/><path d="M-71.0 43.0L-94.9 42.1L-78.9 24.4L-101.8 17.8L-82.0 4.5L-102.6 -7.5L-80.1 -15.5L-97.1 -32.2L-73.4 -34.6L-85.9 -54.9L-62.3 -51.4L-69.4 -74.1L-47.4 -64.9L-48.7 -88.7L-29.6 -74.5L-25.1 -97.9L-10.1 -79.4L-0.0 -101.0L10.1 -79.4L25.1 -97.9L29.6 -74.5L48.7 -88.7L47.4 -64.9L69.4 -74.1L62.3 -51.4L85.9 -54.9L73.4 -34.6L97.1 -32.2L80.1 -15.5L102.6 -7.5L82.0 4.5L101.8 17.8L78.9 24.4L94.9 42.1L71.0 43.0z" fill="#6b4532" stroke="#6b4532" stroke-width="9" stroke-linejoin="round"/><path d="M-58.0 35.0L-80.4 32.3L-63.3 17.5L-84.0 8.5L-63.4 -0.7L-80.7 -15.3L-58.3 -18.3L-70.8 -37.1L-48.5 -33.7L-55.2 -55.3L-34.7 -45.8L-35.0 -68.3L-18.1 -53.4L-12.0 -75.1L-0.0 -56.0L12.0 -75.1L18.1 -53.4L35.0 -68.3L34.7 -45.8L55.2 -55.3L48.5 -33.7L70.8 -37.1L58.3 -18.3L80.7 -15.3L63.4 -0.7L84.0 8.5L63.3 17.5L80.4 32.3L58.0 35.0z" fill="#8a5c42" stroke="#8a5c42" stroke-width="7" stroke-linejoin="round"/>
-<circle cx="-56" cy="-34" r="17" fill="#e9b98f"/><circle cx="-56" cy="-34" r="9" fill="#d98f78"/><circle cx="56" cy="-34" r="17" fill="#e9b98f"/><circle cx="56" cy="-34" r="9" fill="#d98f78"/>
-<path d="M0-22C16-48 66-40 68 6c1 40-32 62-68 62S-69 46-68 6C-66-40-16-48 0-22z" fill="#ffe3c2"/>
-<circle cx="-29" cy="6" r="9.500" fill="#2b2230"/><circle cx="29" cy="6" r="9.500" fill="#2b2230"/><circle cx="-26" cy="2.500" r="3.400" fill="#fff"/><circle cx="32" cy="2.500" r="3.400" fill="#fff"/>
-<ellipse cx="-46" cy="27" rx="11" ry="7.500" fill="#ffac94"/><ellipse cx="46" cy="27" rx="11" ry="7.500" fill="#ffac94"/>
-<ellipse cx="0" cy="21" rx="11" ry="8.500" fill="#2b2230"/><ellipse cx="-3" cy="18" rx="3.500" ry="2.200" fill="#8d8292"/>
-<path d="M-17 34c5 11 29 11 34 0-2 19-32 19-34 0z" fill="#a83a3a" stroke="#2b2230" stroke-width="3.500" stroke-linejoin="round"/>
-<g><path d="M92 58l22-52" stroke="#c5ced5" stroke-width="8" stroke-linecap="round"/><ellipse cx="119" cy="-6" rx="12" ry="17" transform="rotate(23 119 -6)" fill="#dfe7ec"/><circle cx="88" cy="70" r="17" fill="#e9b98f"/></g><circle cx="-88" cy="84" r="17" fill="#e9b98f"/></g></g>
+<g id="fox"><image id="foxi" x="146" y="16" width="190" height="212"/></g>
 <path d="M0 226h400v42H0z" fill="var(--sun)"/><path d="M0 222h400v12q-10 14-20 0t-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0-20 0z" fill="#fff"/>
-<ellipse cx="150" cy="236" rx="118" ry="24" fill="#0000001f"/><ellipse cx="150" cy="230" rx="118" ry="25" fill="#fff"/><ellipse cx="150" cy="229" rx="92" ry="17" fill="#e4eef3"/><g id="plate"></g></svg><div class="say" id="say" aria-live="polite"></div></div>
+<ellipse cx="150" cy="236" rx="118" ry="24" fill="#0000001f"/><ellipse cx="150" cy="230" rx="118" ry="25" fill="#fff"/><ellipse cx="150" cy="229" rx="92" ry="17" fill="#e4eef3"/><g id="plate"></g></svg><div class="say" id="say" aria-live="polite"></div><div class="who" role="group" aria-label="Выбрать лисёнка"><button data-fox="girl" aria-label="Лисичка"><img alt="" width="44" height="44"></button><button data-fox="boy" aria-label="Лисёнок в очках"><img alt="" width="44" height="44"></button></div></div>
 <div class="tot"><span><b id="mk">0</b> <span>ккал за сутки</span></span><span><b id="mp">0</b> <span>г белка</span></span><small>Расчёт приблизительный, на пациентах не проверен</small></div></div></section>
 <section class="body"><div id="list"></div>
 <div class="more"><label class="ck" for="br"><input type="checkbox" id="br"><span>Сосал грудь, сколько молока, неизвестно</span></label></div>
 <div class="more"><details><summary>Не забыли записать?</summary><p>Сок и сладкий чай, хлеб и масло, сахар в каше, угощение от соседей по палате, еду ночью.</p></details></div>
-<div id="bar"><button class="go" id="share" hidden>Отправить врачу</button><button class="go" id="copy">Скопировать для врача</button></div>
-<p class="dim" id="cst" role="status">Имя ребёнка в сообщение не пишите.</p>
-<textarea id="out" rows="6" readonly hidden aria-label="Дневник для врача"></textarea>
+<div id="bar"><button class="go" id="send">Отправить врачу</button></div>
 <div class="chips"><button class="ln" id="clr">Начать новый дневник</button><button class="ln" id="demo">Показать пример</button></div>
 <p class="dim">Калькулятор не заменяет решение врача.</p></section></main>
 <main class="w" id="vrach" hidden>
@@ -158,8 +151,9 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 <label for="act">Активность<select id="act"><option value="1">Постельный режим, обездвижен: 1,0</option><option value="1.1">Кресло-коляска, в основном сидит: 1,1</option><option value="1.3" selected>Ходит: 1,3</option></select></label>
 <label class="ck" for="js" style="margin-bottom:12px"><input type="checkbox" id="js"><span>Скачок роста по измерениям (старше года)</span></label>
 <label for="t">Температура, °C<input id="t" inputmode="decimal" placeholder="36,6"></label>
-<fieldset><legend>Болезнь и стресс</legend><p class="dim">Отметьте всё, что есть. Коэффициент нужен для плана питания, на балл он не влияет. Берётся один, самый большой. Дефицит массы считают от медианной массы для роста.</p><div id="dis"></div></fieldset></div>
+<fieldset><legend>Болезнь и стресс</legend><p class="dim">Отметьте всё, что есть. Коэффициент нужен для плана питания, на балл он не влияет. Из болезни, лихорадки и дефицита массы берётся один, самый большой. Дефицит массы считают от медианной массы для роста.</p><div id="dis"></div></fieldset></div>
 <label for="goal" id="goall" class="box" hidden>Назначенная цель, ккал/сут<input id="goal" inputmode="decimal" placeholder="Если есть"></label>
+<div id="nsl" class="box" hidden><label class="ck" for="ns"><input type="checkbox" id="ns"><span>К 72 часам питание не начато</span></label></div>
 <button class="ln" id="rst">Очистить данные ребёнка</button>
 <button id="mini" hidden></button></section><section class="stick"><div class="sum" id="r" aria-live="polite"></div>
 <button id="rc">Скопировать расчёт</button><p class="dim" id="rcs" role="status"></p></section></div>
@@ -169,11 +163,11 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 <label for="fu">Повреждение<select id="fu"><option value="1">Нет: 1,0</option><option value="1.1">Нетяжёлая операция: 1,1</option><option value="1.2">Перелом: 1,2</option><option value="1.3">Большая операция: 1,3</option><option value="1.4">Перитонит: 1,4</option><option value="1.5">Сепсис: 1,5</option><option value="1.6">Множественная травма: 1,6</option><option value="1.7">Черепно-мозговая травма: 1,7</option><option value="1.70">Ожоги до 30%: 1,7</option><option value="1.8">Ожоги 31–50%: 1,8</option><option value="2">Ожоги 51–70%: 2,0</option><option value="2.2">Ожоги более 70%: 2,2</option></select></label>
 <label for="dm">Дефицит массы<select id="dm"><option value="1">0–10%: 1,0</option><option value="1.1">11–20%: 1,1</option><option value="1.2">21–30%: 1,2</option><option value="1.3">Более 30%: 1,3</option></select></label></div><p id="mul"></p></details></div>
 <details><summary>Как считается и откуда числа</summary><div class="two"><div>
-<p>Потребность для балла = основной обмен × активность × рост. Покрытие = полученная энергия ÷ потребность × 100. Если белковой еды почти не было, балл не ниже 1.</p><p>Для плана питания эту потребность умножают ещё и на один, самый большой коэффициент болезни. Этот процент балла не даёт. Лихорадка от 38 °C без других состояний: 1,12 один раз.</p><p>При ДЦП с GMFCS IV–V нужна отдельная формула, её считает диетолог.</p>
+<p>Потребность для балла = основной обмен × активность × рост. Покрытие = полученная энергия ÷ потребность × 100. Если белковой еды почти не было, балл не ниже 1.</p><p>Для плана питания потребность умножают на один, самый большой коэффициент из болезни, лихорадки (1,12 от 38 °C) и дефицита массы. Этот процент балла не даёт.</p><p>При скачке роста считают два варианта и берут больший: рост 1,2 с коэффициентом болезни или лихорадки, либо рост 1,02 с наибольшим коэффициентом, включая дефицит массы.</p><p>При тяжёлой инфекции и сепсисе 1,3 берут только после острой фазы. В острой фазе ориентир: основной обмен без коэффициентов.</p><p>Дневник повторяют на следующий день, если процент отличается от 75, 50 или 25 не больше чем на 5 пунктов или день был необычным. Балл ставят по среднему проценту за двое суток (предложение проекта).</p><p>При ДЦП с GMFCS IV–V нужна отдельная формула, её считает диетолог.</p>
 <table><thead><tr><th>Основной обмен, ккал</th><th>Шофилд</th><th>ВОЗ</th></tr></thead><tbody id="ft"></tbody></table>
 <p>На рост до года прибавляют 175 ккал в 0–3 месяца, 60 в 4–6 и 20 в 7–11 месяцев. С года умножают на 1,02, при скачке роста на 1,2.</p>
 <table><thead><tr><th>Балл</th><th>Отделение</th><th>Реанимация</th></tr></thead><tbody><tr><td>0</td><td>75% и больше</td><td>больше 66%</td></tr><tr><td>1</td><td>от 50 до менее 75%</td><td>от 33 до 66% включительно</td></tr><tr><td>2</td><td>от 25 до менее 50%</td><td>меньше 33%</td></tr><tr><td>3</td><td>меньше 25%</td><td>нет</td></tr></tbody></table>
-<p>В реанимации полученную энергию сравнивают с расходом покоя по Шофилду, без коэффициентов.</p></div><div>
+<p>В реанимации полученную энергию сравнивают с расходом покоя по Шофилду, без коэффициентов. Если к 72 часам питание не начато и получено меньше 33%, риск высокий при любой сумме.</p></div><div>
 <h3 style="margin-top:0">Источники</h3><ul>
 <li>Проект шкалы скрининга, 2026, не опубликован: правило одного коэффициента и пороги баллов (экспертные).</li>
 <li><a href="https://nutritotal.com.br/pro/wp-content/uploads/2019/02/NP_ped_energia.pdf">ESPGHAN/ESPEN, 2018</a>: уравнения Шофилда, затраты на рост до года.</li>
@@ -188,6 +182,11 @@ dialog{height:86vh;margin:auto;border-radius:30px}}
 <div class="sb" id="s2"></div>
 <div class="sb" id="s3"><p>Числа возьмите с упаковки, на 100 г или 100 мл.</p><label for="on">Название<input id="on" maxlength="60"></label>
 <div class="row"><label for="ok">Ккал<input id="ok" inputmode="decimal"></label><label for="op">Белок, если указан<input id="op" inputmode="decimal"></label></div><p class="warn" id="oerr" hidden></p></div>
+<div class="sb" id="s4"><label for="cc">Код от врача, если дали<input id="cc" maxlength="20" autocomplete="off" placeholder="Например, 7"></label>
+<p class="warn">Имя, фамилию и диагноз ребёнка не пишите: ни здесь, ни в самом сообщении.</p>
+<div class="via"><button class="go" id="share" hidden>Выбрать приложение</button><a id="tg" target="_blank" rel="noopener noreferrer">Telegram</a><a id="mx" target="_blank" rel="noopener noreferrer">MAX</a><button id="copy">Скопировать текст</button></div>
+<p class="dim" id="cst" role="status">Врач вставит всё сообщение в свою вкладку.</p>
+<textarea id="out" rows="6" readonly hidden aria-label="Дневник для врача"></textarea></div>
 <div class="sf" id="f2"><button class="go" id="padd"></button><button class="ln" id="pdel" hidden style="min-height:44px;font-size:16px">Удалить</button></div>
 <div class="sf" id="f3"><button class="go" id="oadd">Дальше</button></div></div></dialog>
 
@@ -287,28 +286,33 @@ m0:P('M7 33a17 17 0 0 1 34 0z','#ffb52e')+LN('M24 11V5M10 18l-4-4M38 18l4-4M4 39
 const RULES=[['Борщ','borsch'],['Щи','green'],['Суп-пюре|Рассольник|гороховый','green'],['молочный с верм','porridge'],['^Суп|Рыбный суп|Бульон','soup'],['гречневая|Гречка','buck'],['рисовая|^Рис с','rice'],['^Каша','porridge'],['Картофель фри','fries'],['пюре с мол','mash'],['^Картофель','potato'],['^Макароны','pasta'],['Плов','stew'],['Капуста|Салат|рагу|Винегрет','salad'],['Огурец','cuc'],['Помидор','tom'],['Морковь','carrot'],['Свёкла','beet'],['Брокколи','broc'],['Кукуруза','corn'],['горошек|Чечевица','peas'],['Перец','pepper'],['^Котлета|Наггетсы','cutlet'],['Тефтели|Гуляш|Печень |Голубцы','stew'],['Курица|Индейка','leg'],['Говядина|Свинина','meat'],['Рыба белая','fish'],['Рыба красная','salmon'],['Сосиска','sausage'],['Колбаса|Ветчина','slices'],['Яйцо','egg'],['Яичница','fried'],['Омлет|Запеканка','omelet'],['Пельмени|Вареники','dump'],['Молоко','milk'],['Кефир|Ряженка','kefir'],['Йогурт нат','yogw'],['Йогурт','yog'],['Творог','curd'],['Сырники','syr'],['Сметана','smet'],['Сыр','cheese'],['Мороженое','ice'],['Сгущёнка','cond'],['ржаной','rye'],['Хлеб|Сухари','bread'],['Булочка|Пирожок','bun'],['Круассан','crois'],['Блины','pan'],['Пицца','pizza'],['Гамбургер','burger'],['Яблочное пюре','pouch'],['Яблоко','apple'],['Банан','banana'],['Груша','pear'],['Мандарин|Апельсин','orange'],['Киви','kiwi'],['Персик','peach'],['Слива','plum'],['Виноград','grapes'],['Клубника','straw'],['Арбуз','melon'],['Изюм','raisin'],['Курага','dried'],['Печенье','cookie'],['Сушки','ring'],['Шоколад','choc'],['Конфета','candy'],['Мармелад','gummy'],['Зефир','marsh'],['Вафли','waffle'],['Торт','cake'],['Чипсы','chips'],['хлопья','flakes'],['Орехи','nut'],['Арахис','pbut'],['Сахар','sugar'],['Мёд','honey'],['Варенье','jam'],['Масло сл','butter'],['Масло раст','oil'],['Майонез','mayo'],['Кетчуп','ketch'],['^Вода','water'],['^Чай','tea'],['Компот|Морс','compot'],['Кисель','kis'],['Какао','cocoa'],['^Сок','juice'],['Газировка','soda'],['Детская|грудное','baby'],['Лечебная','med']].map(r=>[new RegExp(r[0]),r[1]]);
 const icon=n=>sv(IC[(RULES.find(r=>r[0].test(n))||[0,'own'])[1]]);
 const MEALS=['Завтрак','Обед','Полдник','Ужин','Перекус','Ночь'];
-const DIS=[['Инфекция лёгкая',1.1],['Инфекция средней тяжести',1.2],['Тяжёлая инфекция, сепсис',1.3],['После операции',1.1],['Перелом',1.2],['Травма головы или множественная',1.3],['Ожоги небольшие',1.25],['Ожоги около 40% поверхности',1.5],['Ожоги значительно больше 40%',2],['Дефицит массы от 10 до 20%',1.1],['Дефицит массы от 20 до 30%',1.2],['Дефицит массы более 30%',1.3]];
+const DIS=[['Инфекция лёгкая',1.1],['Инфекция средней тяжести',1.2],['Тяжёлая инфекция, сепсис, после острой фазы',1.3],['После операции',1.1],['Перелом',1.2],['Травма головы или множественная',1.3],['Ожоги небольшие',1.25],['Ожоги около 40% поверхности',1.5],['Ожоги значительно больше 40%',2],['Дефицит массы от 10 до 20%',1.1],['Дефицит массы от 20 до 30%',1.2],['Дефицит массы более 30%',1.3]];
 const EQ={s:{m:[[59.5,-30],[22.7,504],[17.7,658]],f:[[58.3,-31],[20.3,486],[13.4,692]]},w:{m:[[60.9,-54],[22.7,495],[17.5,651]],f:[[61,-51],[22.5,499],[12.2,746]]}};
 const $=i=>document.getElementById(i);
-const VER='1.2.0 от 26.12.2026';$('ver').textContent=VER;
-const KEY='pit-kalk-1',FIELDS=['sex','ay','am','kg','ivk','ivp','fo','act','t','goal','fa','fu','dm'],CHK=['ed','ob','full','np','js'];
+const VER='1.3.0 от 26.12.2026';$('ver').textContent=VER;
+const KEY='pit-kalk-1',FIELDS=['sex','ay','am','kg','ivk','ivp','fo','act','t','goal','fa','fu','dm'],CHK=['ed','ob','full','np','js','ns'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const num=v=>{v=String(v??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(v)?+v:NaN};
 const f0=x=>Math.round(x).toLocaleString('ru-RU'),f1=x=>(Math.round(x*10)/10).toLocaleString('ru-RU');
 const norm=s=>s.toLowerCase().replace(/ё/g,'е');
-let S={v:1,e:[],own:[],rec:[],meal:'Завтрак',br:false,d:null,icu:false,f:{},dz:[],dx:null},sel=null,undo=null,tt,step='',cat=null;
+let S={v:1,e:[],own:[],rec:[],meal:'Завтрак',br:false,d:null,icu:false,f:{},dz:[],dx:null,fox:'girl',c:''},sel=null,undo=null,tt,step='',cat=null;
 
 /* ---------- расчёт (чистые функции) ---------- */
 function bmr(fo,sex,mo,kg){const [a,b]=EQ[fo][sex][mo<36?0:mo<120?1:2];return Math.round(a*kg+b)}
 function growth(mo){return mo<4?175:mo<7?60:mo<12?20:0}
-function illness(dis,t){if(dis.length)return Math.max(...dis.map(i=>DIS[i][1]));return t>=38?1.12:1}
+const DEF=9; // с этого номера в DIS идёт дефицит массы
+function illness(dis,t){return Math.max(1,t>=38?1.12:1,...dis.map(i=>DIS[i][1]))}
+// План: один наибольший коэффициент. При скачке роста 1,2 и дефицит массы не перемножаются, берётся больший вариант.
+function plan(o){const k=illness(o.dz,o.t),a={k,js:false,n:need({...o,js:false,ill:k})};if(!o.js||o.mo<12)return a;
+ const q=illness(o.dz.filter(i=>i<DEF),o.t),b={k:q,js:true,n:need({...o,js:true,ill:q})};return b.n>=a.n?b:a}
+const NEAR=5,repeat=p=>[75,50,25].find(l=>Math.abs(p-l)<=NEAR+1e-6);
 function grow(mo,js){return mo<12?1:js?1.2:1.02}
 function need(o){return (bmr(o.fo,o.sex,o.mo,o.kg)*o.act*grow(o.mo,o.js)+growth(o.mo))*o.ill}
 function score(p){return p>=75?0:p>=50?1:p>=25?2:3}
 function scoreIcu(p){return p>66?0:p>=33?1:2}
 function ft(t){return t>=41?1.4:t>=40?1.3:t>=39?1.2:t>38?1.1:1}
 function total(e){let k=0,p=0,u=false;for(const x of e){k+=x.k*x.g/100;if(x.p==null){if(x.g)u=true}else p+=x.p*x.g/100}return{k,p,u}}
-window.__calc={grow,bmr,growth,illness,need,score,scoreIcu,ft,total};
+window.__calc={hashes:()=>FOODS.map(x=>hash(x.n)),message,parse,set:o=>Object.assign(S,o),FOODS,plan,repeat,grow,bmr,growth,illness,need,score,scoreIcu,ft,total};
 
 /* ---------- хранение ---------- */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
@@ -340,21 +344,32 @@ function drawPick(){if(!sel)return;const x=sel.x,src=x.s==='R'?'Посчитан
  <label class="ck" for="ph"><input type="checkbox" id="ph" ${sel.h?'checked':''}><span>Принесли из дома или купили</span></label>
  ${src?`<details><summary>Откуда калорийность</summary><p class="dim">${x.k} ккал на 100 ${un(x)}. ${esc(src)}</p></details>`:''}`;$('pdel').hidden=sel.i==null;pv()}
 function pv(){const g=num(sel.g)*sel.f,ok=g>0&&g<=3000;$('pv').textContent=ok?`${f0(g)} ${un(sel.x)}, ${f0(sel.x.k*g/100)} ккал`:sel.g?'Введите число от 1 до 3000':'Выберите порцию';$('padd').disabled=!ok;$('padd').textContent=sel.i==null?'Добавить':'Сохранить';document.querySelectorAll('#s2 [data-g]').forEach(b=>b.setAttribute('aria-pressed',num(sel.g)===+b.dataset.g))}
-function open(s){step=s;$('s1').hidden=s!=='list';$('s2').hidden=$('f2').hidden=s!=='pick';$('s3').hidden=$('f3').hidden=s!=='own';
- $('back').style.visibility=(s==='list'&&!cat)||(s==='pick'&&sel.i!=null)?'hidden':'visible';$('shh').textContent=s==='own'?'Свой продукт':s==='list'&&cat?cat:S.meal;
+function open(s){step=s;$('s1').hidden=s!=='list';$('s2').hidden=$('f2').hidden=s!=='pick';$('s3').hidden=$('f3').hidden=s!=='own';$('s4').hidden=s!=='send';if(s==='send')links();
+ $('back').style.visibility=(s==='list'&&!cat)||(s==='pick'&&sel.i!=null)||s==='send'?'hidden':'visible';$('shh').textContent=s==='send'?'Отправить врачу':s==='own'?'Свой продукт':s==='list'&&cat?cat:S.meal;
  if(s==='list')drawRes();if(s==='pick')drawPick();if(!$('sheet').open){$('sheet').showModal();$('sheet').focus()}for(const i of['s1','s2'])$(i).scrollTop=0}
 const word=n=>n%10===1&&n%100!==11?'запись':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'записи':'записей';
 function drawList(){const t=total(S.e);$('mk').textContent=f0(t.k);$('mp').textContent=(t.u?'от ':'')+f0(t.p);$('br').checked=S.br;$('demo').hidden=!!S.e.length;$('clr').hidden=!S.e.length&&!S.br;
  $('say').textContent=S.e.length?`Записали! Уже ${S.e.length} ${word(S.e.length)}`:'Привет! Что сегодня ели?';
  const L=S.e.slice(-5);$('plate').innerHTML=L.map((x,i)=>`<g transform="translate(${150-L.length*20+i*40-3} ${i%2?178:186})"><svg width="50" height="50" viewBox="0 0 48 48">${icon(x.n).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`).join('');
  $('list').innerHTML=MEALS.map((m,k)=>{const r=S.e.map((x,i)=>[x,i]).filter(([x])=>x.m===m);return `<div class="meal"><button class="mh" data-add="${m}" aria-label="${m}: добавить еду"><span class="pic" style="--c:${COL[k]}">${sv(IC[MI[k]])}</span><span><strong>${m}</strong>${r.length?f0(total(r.map(y=>y[0])).k)+' ккал':'<span class="dim">Добавить еду</span>'}</span><i>${st('M12 5v14M5 12h14')}</i></button>`+r.map(([x,i])=>`<button class="it" data-i="${i}"><span class="pic">${icon(x.n)}</span><span>${esc(x.n)}<small>${f1(x.g)} ${un(all().find(y=>y.n===x.n)||{n:x.n})}, ${f0(x.k*x.g/100)} ккал${x.h?', принесли':''}</small></span>${st('M9 5l7 7-7 7')}</button>`).join('')+'</div>'}).join('')}
+const FOX={"girl": ["img/girl.webp", "img/girl-head.webp"], "boy": ["img/boy.webp", "img/boy-head.webp"]};
+function fox(){const f=S.fox==='boy'?'boy':'girl';$('foxi').setAttribute('href',FOX[f][0]);document.querySelectorAll('[data-fox]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.fox===f);const i=b.firstChild;if(!i.getAttribute('src'))i.src=FOX[b.dataset.fox][1];b.onclick=()=>{S.fox=b.dataset.fox;save();fox()}})}
 function mom(){drawList();save();doc()}
 const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const un64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt()));
-function message(){const t=total(S.e);return `Дневник питания${S.d?', '+S.d:''}\n`+MEALS.map(m=>{const r=S.e.filter(x=>x.m===m);return r.length?m+': '+r.map(x=>`${x.n} ${f0(x.g)}${x.h?' (принесли)':''}`).join('; ')+'\n':''}).join('')+(S.br?'Сосал грудь, объём неизвестен\n':'')+`Итого: ${f0(t.k)} ккал, белок ${t.u?'не меньше ':''}${f0(t.p)} г\nКод для калькулятора:\nPIT1.${b64(JSON.stringify([S.d,S.br?1:0,S.e.map(x=>[MEALS.indexOf(x.m),x.n,x.k,x.p,x.g,x.h?1:0])]))}.`}
-function parse(txt){const m=txt.match(/PIT1\.([\w\-\s]+)\./);if(!m)throw 0;const a=JSON.parse(un64(m[1].replace(/\s/g,''))),ok=(n,h)=>typeof n==='number'&&n>=0&&n<=h;
+// Блюдо из справочника передаём коротким числом (хэш названия), свой продукт названием. Калорийность всегда едет вместе с записью.
+const APP='https://annsggh.github.io/child-nutrition-calculator/',hash=s=>{let h=2166136261;for(const c of new TextEncoder().encode(s))h=Math.imul(h^c,16777619);return(h>>>0)%1e6};
+// Без символов _ * ~: мессенджеры принимают их за разметку. Больше 4096 знаков Telegram делит на части, поэтому длинный список убираем, в коде он остаётся.
+function message(ok=m=>m.length<=3500){const t=total(S.e),code='PIT2.'+b64(JSON.stringify([S.d,S.br?1:0,S.c,S.e.map(x=>[MEALS.indexOf(x.m),FOODS.some(y=>y.n===x.n)?hash(x.n):x.n,x.k,x.p,x.g,x.h?1:0])])).replace(/-/g,'+').replace(/_/g,'/')+'.',
+ head=`Дневник питания${S.d?', '+S.d:''}\n`+(S.c?`Код от врача: ${S.c}\n`:''),list=MEALS.map(m=>{const r=S.e.filter(x=>x.m===m);return r.length?m+': '+r.map(x=>`${x.n} ${f0(x.g)}${x.h?' (принесли)':''}`).join('; ')+'\n':''}).join(''),
+ end=(S.br?'Сосал грудь, объём неизвестен\n':'')+`Итого: ${f0(t.k)} ккал, белок ${t.u?'не меньше ':''}${f0(t.p)} г\nДля калькулятора, вкладка «Врачу»:\n${code}`,full=head+list+end;
+ return ok(full)?full:head+'Записей: '+S.e.length+'\n'+end}
+// Ссылки по документации: core.telegram.org/api/links (url обязателен), dev.max.ru/help/deeplinks
+function links(){const u=[['tg',`https://t.me/share/url?url=${encodeURIComponent(APP)}&text=`],['mx','https://max.ru/:share?text=']];for(const [i,p] of u)$(i).href=p+encodeURIComponent(message(m=>m.length<=3500&&encodeURIComponent(m).length<=4000));$('out').hidden=true}
+function parse(txt){const m=txt.match(/PIT([12])\.([\w\-+/\s]+)\./);if(!m)throw 0;let a=JSON.parse(un64(m[2].replace(/\s/g,''))),c='';const ok=(n,h)=>typeof n==='number'&&n>=0&&n<=h;
+ if(m[1]==='2'){c=typeof a[2]==='string'?a[2].slice(0,20):'';const H=new Map(FOODS.map(x=>[hash(x.n),x.n]));a=[a[0],a[1],a[3].map(x=>[typeof x[1]==='number'?H.get(x[1])||'Блюдо из новой версии':x[1],x]).map(([n,x])=>[x[0],n,...x.slice(2)])]}
  if(!Array.isArray(a)||!Array.isArray(a[2])||a[2].length>300)throw 0;
- return{d:typeof a[0]==='string'?a[0].slice(0,20):null,br:!!a[1],e:a[2].map(x=>{if(!MEALS[x[0]]||typeof x[1]!=='string'||!ok(x[2],900)||!(x[3]===null||ok(x[3],100))||!ok(x[4],3000))throw 0;return{m:MEALS[x[0]],n:x[1].slice(0,80),k:x[2],p:x[3],g:x[4],h:!!x[5]}})}}
+ return{c,d:typeof a[0]==='string'?a[0].slice(0,20):null,br:!!a[1],e:a[2].map(x=>{if(!MEALS[x[0]]||typeof x[1]!=='string'||!ok(x[2],900)||!(x[3]===null||ok(x[3],100))||!ok(x[4],3000))throw 0;return{m:MEALS[x[0]],n:x[1].slice(0,80),k:x[2],p:x[3],g:x[4],h:!!x[5]}})}}
 function add(x,g,h){if(!S.d)S.d=new Date().toLocaleDateString('ru-RU');S.e.push({m:S.meal,n:x.n,k:x.k,p:x.p,g:Math.round(g*10)/10,h})}
 
 const shut=()=>$('sheet').close();
@@ -367,15 +382,16 @@ $('shx').onclick=shut;$('sheet').onclick=e=>{if(e.target===$('sheet'))shut()};
 $('s2').oninput=e=>{if(e.target.id==='pg'){sel.g=e.target.value;pv()}if(e.target.id==='ph')sel.h=e.target.checked};
 $('s2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.g){sel.g=d.g;$('pg').value=d.g;pv()}else if(d.s){const g=Math.min(3000,Math.max(0,(num(sel.g)||0)+ +d.s));sel.g=g?String(g).replace('.',','):'';$('pg').value=sel.g;pv()}else if(d.f){sel.f=+d.f;document.querySelectorAll('.ate button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.f===sel.f));pv()}};
 $('padd').onclick=()=>{const n=sel.x.n,g=num(sel.g)*sel.f;if(sel.i!=null){const i=sel.i,o=S.e[i];S.e[i]={...o,g:Math.round(g*10)/10,h:sel.h};shut();mom();toast('Сохранено',()=>{S.e[i]=o;mom()});return}
- add(sel.x,g,sel.h);S.rec=[n,...S.rec.filter(x=>x!==n)].slice(0,8);shut();mom();$('hog').classList.remove('hop');void $('list').offsetWidth;$('hog').classList.add('hop');const i=S.e.length-1;toast('Добавлено: '+n,()=>{S.e.splice(i,1);mom()})};
+ add(sel.x,g,sel.h);S.rec=[n,...S.rec.filter(x=>x!==n)].slice(0,8);shut();mom();$('fox').classList.remove('hop');void $('list').offsetWidth;$('fox').classList.add('hop');const i=S.e.length-1;toast('Добавлено: '+n,()=>{S.e.splice(i,1);mom()})};
 $('pdel').onclick=()=>{const i=sel.i,x=S.e.splice(i,1)[0];shut();mom();toast('Удалено: '+x.n,()=>{S.e.splice(i,0,x);mom()})};
 $('demo').onclick=()=>{const m=S.meal,pick=(m,n,g,h)=>{S.meal=m;add(FOODS.find(x=>x.n===n),g,h)};pick('Завтрак','Каша овсяная на молоке',100);pick('Завтрак','Чай с сахаром (2 ч. л. на стакан)',200);pick('Обед','Суп куриный с вермишелью',150);pick('Обед','Хлеб белый, батон',25);pick('Перекус','Печенье сахарное',48,true);pick('Ужин','Банан',110,true);S.meal=m;mom();toast('Это пример, потом удалите его',()=>{S.e=[];S.d=null;mom()})};
 $('br').onchange=e=>{S.br=e.target.checked;mom()};
 $('oadd').onclick=()=>{const n=$('on').value.trim(),k=num($('ok').value),pr=$('op').value.trim(),p=pr?num(pr):null,er=!n?'Введите название.':!(k<=900)?'Ккал на 100 г: число от 0 до 900.':p!==null&&!(p<=100)?'Белок на 100 г: число от 0 до 100.':all().some(x=>x.n===n)?'Такое название уже есть.':'';$('oerr').hidden=!er;$('oerr').textContent=er;if(er)return;
  S.own.unshift({n,k,p});['on','ok','op'].forEach(i=>$(i).value='');save();sel={x:all()[0],g:'',f:1,h:true};open('pick')};
-$('copy').onclick=async()=>{const t=message();$('out').value=t;const ok=await copy(t,$('out'));$('cst').textContent=ok?'Скопировано. Вставьте текст в сообщение врачу целиком, вместе с кодом.':'Скопируйте выделенный текст ниже целиком.'};
-if(navigator.share&&/^https?:$/.test(location.protocol)&&window.PWA){$('share').hidden=false;$('copy').hidden=true;$('share').onclick=()=>navigator.share({text:message()}).catch(e=>{if(e.name!=='AbortError'){$('copy').hidden=false;$('copy').click()}})}
-$('clr').onclick=()=>{const o={e:S.e,d:S.d,br:S.br};S.e=[];S.d=null;S.br=false;$('out').hidden=true;mom();toast('Дневник очищен',()=>{Object.assign(S,o);mom()})};
+$('send').onclick=()=>{$('cc').value=S.c;open('send')};$('cc').oninput=e=>{S.c=e.target.value.trim();save();links()};
+$('copy').onclick=async()=>{const t=message();$('out').value=t;const ok=await copy(t,$('out'));$('cst').textContent=ok?'Скопировано. Вставьте в сообщение врачу целиком.':'Скопируйте выделенный текст ниже целиком.'};
+if(navigator.share&&/^https?:$/.test(location.protocol)&&window.PWA){$('share').hidden=false;$('copy').classList.remove('go');$('share').onclick=()=>navigator.share({text:message()}).catch(e=>{if(e.name!=='AbortError')$('copy').click()})}
+$('clr').onclick=()=>{const o={e:S.e,d:S.d,br:S.br,c:S.c};S.e=[];S.d=null;S.c='';S.br=false;$('out').hidden=true;mom();toast('Дневник очищен',()=>{Object.assign(S,o);mom()})};
 
 /* ---------- врач ---------- */
 $('dis').innerHTML=DIS.map((d,i)=>`<label class="ck" for="d${i}"><input type="checkbox" id="d${i}" data-d="${i}"><span>${d[0]}</span><em>${d[1].toLocaleString('ru-RU')}</em></label>`).join('');
@@ -383,8 +399,8 @@ $('dis').innerHTML=DIS.map((d,i)=>`<label class="ck" for="d${i}"><input type="ch
 let report='';
 function doc(){
  const icu=S.icu,D=S.dx||S,T=total(D.e),v=i=>$(i).value;
- $('mw').setAttribute('aria-pressed',!icu);$('mi').setAttribute('aria-pressed',icu);$('ward').hidden=$('mulw').hidden=icu;$('goall').hidden=!icu;
- $('src').textContent=(S.dx?'Загружен из сообщения':'С этого устройства')+(D.d?', '+D.d:'')+`: записей ${D.e.length}, ${f0(T.k)} ккал, белок ${T.u?'не меньше ':''}${f0(T.p)} г.`;
+ $('mw').setAttribute('aria-pressed',!icu);$('mi').setAttribute('aria-pressed',icu);$('ward').hidden=$('mulw').hidden=icu;$('goall').hidden=$('nsl').hidden=!icu;
+ $('src').textContent=(D.c?`Код ребёнка: ${D.c}. `:'')+(S.dx?'Загружен из сообщения':'С этого устройства')+(D.d?', '+D.d:'')+`: записей ${D.e.length}, ${f0(T.k)} ккал, белок ${T.u?'не меньше ':''}${f0(T.p)} г.`;
  $('kgl').textContent=$('ed').checked?'Масса до отёков, кг':'Масса, кг';
  const y=v('ay').trim()===''?0:num(v('ay')),m=v('am').trim()===''?0:num(v('am')),mo=y*12+m,kg=num(v('kg')),sex=v('sex'),need1=[];
  if(!sex)need1.push('пол');if(!(v('ay').trim()||v('am').trim()))need1.push('возраст');if(!(kg>0))need1.push('массу');
@@ -393,9 +409,9 @@ function doc(){
  let t=v('t').trim()===''?36.6:num(v('t'));if(!icu&&!(t>=34&&t<=43)){err=err||'Температура: число от 34 до 43.'}
  report='';$('mul').textContent='';$('rc').disabled=true;
  if(need1.length||err){$('r').innerHTML=`<h2>Результат</h2><p>${esc(err||'Введите '+need1.join(', ')+'.')}</p>`;return}
- const eat=T.k+ivk,prot=T.p+ivp,fo=icu?'s':v('fo'),b=bmr(fo,sex,mo,kg),act=+v('act'),ill=illness(S.dz,t),NI=icu?b:need({fo,sex,mo,kg,act,ill,js:$('js').checked}),N=icu?b:need({fo,sex,mo,kg,act,ill:1,js:$('js').checked}),np=!icu&&$('np').checked,g=growth(mo);
+ const eat=T.k+ivk,prot=T.p+ivp,fo=icu?'s':v('fo'),b=bmr(fo,sex,mo,kg),act=+v('act'),js=$('js').checked&&mo>=12,L=plan({fo,sex,mo,kg,act,js,dz:S.dz,t}),NI=L.n,N=icu?b:need({fo,sex,mo,kg,act,ill:1,js}),np=!icu&&$('np').checked,g=growth(mo);
  if(!(b>0)){$('r').innerHTML='<h2>Результат</h2><p>Формула не подходит для такой массы. Проверьте число.</p>';return}
- const P=Math.round(eat/N*1e8)/1e6,lim=icu?[33,66]:[25,50,75],near=lim.some(l=>Math.abs(P-l)<1),ps=x=>(near?f1((icu?Math.ceil:Math.floor)(x*10)/10):f0(x))+'%',s0=icu?scoreIcu(P):score(P),sc=np?Math.max(1,s0):s0,full=$('full').checked,W=[];
+ const P=Math.round(eat/N*1e8)/1e6,lim=icu?[33,66]:[25,50,75],near=lim.some(l=>Math.abs(P-l)<1),ps=x=>(near?f1((icu&&P>=50?Math.ceil:Math.floor)(x*10)/10):f0(x))+'%',s0=icu?scoreIcu(P):score(P),sc=np?Math.max(1,s0):s0,full=$('full').checked,W=[];
  const lo=mo<12?[2,15]:mo<36?[6,25]:mo<120?[9,70]:[18,170];
  if(kg<lo[0]||kg>lo[1])W.push('Масса необычна для этого возраста. Проверьте число.');
  if($('ed').checked)W.push('Нужна последняя масса до отёков. Если её нет, берут медианную массу для роста и отмечают это.');
@@ -405,16 +421,19 @@ function doc(){
  if(!full)W.unshift('Балл появится, когда вы подтвердите, что сутки записаны полностью.');
  if(np)W.push('Дефицит белка: белковой еды почти не было.'+(full&&s0<1?' Поэтому балл 1, а не 0.':''));
  if(!icu&&P<50)W.push('Покрыто меньше половины: причину ищут сразу.');
- if(!icu&&P>=75&&P<=85)W.push('Опрос обычно немного завышает съеденное. При 75–85% расчёт повторяют на следующий день.');
- if(!icu&&S.dz.length&&t>=38)W.push('Температура в план питания отдельно не добавлена: уже учтён коэффициент болезни.');
+ const rp=icu?0:repeat(P);if(rp)W.push(`Процент близко к границе ${rp}%. Дневник повторяют на следующий день, балл ставят по среднему проценту за двое суток.`);
+ if(!icu&&t>=38&&L.k>1.12)W.push('Лихорадка (1,12) в план отдельно не добавлена: взят больший коэффициент.');
+ if(!icu&&js&&S.dz.some(i=>i>=DEF))W.push('Скачок роста и дефицит массы в плане не перемножают: взят больший вариант.');
+ if(!icu&&S.dz.includes(2))W.push(`Тяжёлая инфекция, сепсис: 1,3 только после острой фазы. В острой фазе ориентир для плана ${f0(b)} ккал, основной обмен без коэффициентов.`);
+ if(icu&&$('ns').checked&&full&&P<33)W.unshift('Высокий риск при любой сумме баллов: к 72 часам питание не начато, получено меньше 33% расхода покоя.');
  if(icu)W.push('Низкий процент в острой фазе означает, что нужно искать причину, а не форсировать питание.');
  const pn=mo<12?null:mo<24?[2,3]:mo<156?[1.5,2]:[1.5,1.5],rows=[[`Получено${ivk?', с внутривенной':''}`,f0(eat)+' ккал']];
  if(icu){rows.push(['Расход покоя, Шофилд',f0(b)+' ккал']);if(goal>0)rows.push(['От назначенной цели',f0(eat/goal*100)+'%'])}
- else{rows.push(['Основной обмен',f0(b)+' ккал'],['Активность','× '+f1(act)]);rows.push(['Рост',g?'+ '+g+' ккал':'× '+grow(mo,$('js').checked).toLocaleString('ru-RU')]);rows.push(['Потребность',f0(N)+' ккал']);if(ill>1)rows.push(['Для плана питания: болезнь','× '+ill.toLocaleString('ru-RU',{maximumFractionDigits:2})],['Потребность с учётом болезни',f0(NI)+' ккал'],['Покрыто с учётом болезни',f0(eat/NI*100)+'%'])}
+ else{rows.push(['Основной обмен',f0(b)+' ккал'],['Активность','× '+f1(act)]);rows.push(['Рост',g?'+ '+g+' ккал':'× '+grow(mo,$('js').checked).toLocaleString('ru-RU')]);rows.push(['Потребность',f0(N)+' ккал']);if(L.k>1){if(js)rows.push(['Для плана питания: рост','× '+grow(mo,L.js).toLocaleString('ru-RU')]);rows.push(['Для плана питания: болезнь','× '+L.k.toLocaleString('ru-RU',{maximumFractionDigits:2})],['Потребность для плана',f0(NI)+' ккал'],['Покрыто от плана',f0(eat/NI*100)+'%'])}}
  rows.push(['Белок',(T.u?'не меньше ':'')+f0(prot)+' г, '+f1(prot/kg)+' г/кг']);if(pn)rows.push(['Рекомендуемый белок',pn[0]===pn[1]?'1,5 г/кг':f1(pn[0])+'–'+f1(pn[1])+' г/кг']);
  const mx=Math.max(100,P),head=icu?'расхода покоя покрыто':'потребности покрыто';
  $('r').innerHTML=`<div class="figs"><div><div class="big">${ps(P)}</div><div>${head}</div></div>${full?`<div><div class="big">${sc}</div><div>${icu?'балл за энергию':'балл за пункт 3'}</div></div>`:''}</div><div class="bar"><i style="width:${Math.min(100,P/mx*100)}%"></i>${lim.map(l=>`<b style="left:${l/mx*100}%"><span>${l}%</span></b>`).join('')}</div><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${W.map(w=>`<p class="warn">${w}</p>`).join('')}${full?`<p class="dim">${icu?'':'Балл заменяет балл за состав еды, а не прибавляется к нему. '}Пороги экспертные.</p>`:''}`;
- report=`Питание за сутки${D.d?', '+D.d:''}: ${ps(P)} ${icu?'расхода покоя':'потребности'}${full?', балл '+sc:', балл не поставлен'}\n`+rows.map(r=>r.join(': ')).join('\n')+(W.length?'\n'+W.join('\n'):'')+'\nРасчёт ориентировочный, на пациентах не проверен. Версия '+VER;$('rc').disabled=false;
+ report=`Питание за сутки${D.d?', '+D.d:''}${D.c?', код '+D.c:''}: ${ps(P)} ${icu?'расхода покоя':'потребности'}${full?', балл '+sc:', балл не поставлен'}\n`+rows.map(r=>r.join(': ')).join('\n')+(W.length?'\n'+W.join('\n'):'')+'\nРасчёт ориентировочный, на пациентах не проверен. Версия '+VER;$('rc').disabled=false;
  if(!icu){const A=+v('fa'),F=ft(t),U=+v('fu'),M=+v('dm'),X=b*A*F*U*M+g;$('mul').textContent=`${f0(b)} × ${f1(A)} × ${f1(F)} (температура) × ${f1(U)} × ${f1(M)}${g?' + '+g:''} = ${f0(X)} ккал. Покрыто ${f0(eat/X*100)}%, а в расчёте для балла ${ps(P)}.`}
 }
 function mini(){const m=$('mini'),b=[...document.querySelectorAll('#r .big')].map(x=>x.textContent);m.hidden=!b.length;m.textContent=b[1]?`${b[0]}, балл ${b[1]}. Подробнее`:`${b[0]}. Подробнее`}
@@ -423,7 +442,7 @@ function keep(){for(const i of FIELDS)S.f[i]=$(i).value;for(const i of CHK)S.f[i
 function fill(){for(const i of FIELDS)if(S.f[i]!=null&&($(i).tagName!=='SELECT'||[...$(i).options].some(o=>o.value===S.f[i])))$(i).value=S.f[i];for(const i of CHK)$(i).checked=!!S.f[i];document.querySelectorAll('[data-d]').forEach(x=>x.checked=S.dz.includes(+x.dataset.d))}
 $('vrach').addEventListener('input',e=>{if(e.target.id!=='code')keep()});
 $('mw').onclick=()=>{S.icu=false;save();doc()};$('mi').onclick=()=>{S.icu=true;save();doc()};
-const fresh=()=>{$('full').checked=$('np').checked=false;keep()};
+const fresh=()=>{$('full').checked=$('np').checked=$('ns').checked=false;keep()};
 $('load').onclick=()=>{let x;try{x=parse($('code').value)}catch{}$('cerr').hidden=!!x;$('cerr').textContent='Код не распознан. Скопируйте сообщение целиком, до последней точки.';if(x){S.dx=x;$('code').value='';fresh()}};
 $('local').onclick=()=>{S.dx=null;$('cerr').hidden=true;fresh()};
 $('rst').onclick=()=>{const o={f:S.f,dz:S.dz,dx:S.dx};S.dz=[];S.dx=null;S.f={};for(const i of FIELDS){const e=$(i);if(e.tagName==='SELECT')e.selectedIndex=Math.max(0,[...e.options].findIndex(x=>x.defaultSelected));else e.value=''}for(const i of CHK)$(i).checked=false;document.querySelectorAll('[data-d]').forEach(x=>x.checked=false);keep();toast('Данные очищены',()=>{Object.assign(S,o);fill();keep()})};
@@ -432,7 +451,7 @@ $('rc').onclick=async()=>{const ok=await copy(report);$('rcs').textContent=ok?'�
 /* ---------- вкладки и запуск ---------- */
 function tab(){const v=location.hash==='#vrach';document.body.classList.toggle('doc',v);$('mama').hidden=v;$('vrach').hidden=!v;$('t-mama').setAttribute('aria-selected',!v);$('t-vrach').setAttribute('aria-selected',v);if(v)doc()}
 $('t-mama').onclick=()=>{location.hash='mama';tab()};$('t-vrach').onclick=()=>{location.hash='vrach';tab()};addEventListener('hashchange',tab);
-function start(d){let o=d&&d.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&o.v===1)S={...S,...o};fill();if(d&&d.q)$('q').value=d.q;mom();tab();if(d&&d.step){sel=d.sel;cat=d.cat;open(d.step)}}
+function start(d){let o=d&&d.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&o.v===1)S={...S,...o};fox();fill();if(d&&d.q)$('q').value=d.q;mom();tab();if(d&&d.step){sel=d.sel;cat=d.cat;open(d.step)}}
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,sel,cat,step:$('sheet').open?step:'',q:$('q').value}));
 if(h?.ready)h.ready(start);else start(h?.data);
 }
