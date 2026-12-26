@@ -12,6 +12,8 @@
 ## Журнал и Excel
 Врач сохраняет детей под кодом в журнал на своём устройстве, выгружает их в `.xlsx` и загружает обратно. Имени, даты рождения и номера истории в журнале нет, хранится возраст в днях. Журнал лежит в localStorage под ключом `pit-kalk-j1`, на сервер ничего не отправляется. Ключ менять нельзя.
 
+Дневник мамы приходит врачу ссылкой: данные лежат после `#`, в запрос к серверу эта часть не попадает. Врач подтверждает добавление к ребёнку с указанным ID. QR строит [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT).
+
 ## Источники
 Z-score: таблицы ВОЗ Child Growth Standards (0–5 лет) и Growth Reference 2007 (5–19 лет) из программ [anthro](https://github.com/WorldHealthOrganization/anthro) и [anthroplus](https://github.com/WorldHealthOrganization/anthroplus).
 Калорийность: USDA SR Legacy в наборе [TempoLife](https://www.npmjs.com/package/tempo-food-db) (CC BY 4.0). Блюда посчитаны по типовым раскладкам. Шрифт Nunito: лицензия OFL, файл `fonts/OFL.txt`. Источники формул указаны в самом приложении.
