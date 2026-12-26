@@ -362,7 +362,7 @@ const EQ={s:{m:[[59.5,-30],[22.7,504],[17.7,658]],f:[[58.3,-31],[20.3,486],[13.4
 const $=i=>document.getElementById(i);
 // Режим реанимации спрятан: шкала сейчас только для многопрофильного стационара. Вернуть: true.
 const ICU=false;document.querySelectorAll('.icu').forEach(e=>e.hidden=!ICU);
-const VER='1.12.0 от 26.12.2026';$('ver').textContent=VER;
+const VER='1.12.1 от 26.12.2026';$('ver').textContent=VER;
 const KEY='pit-kalk-1',FIELDS=['sex','ay','am','kg','ivk','ivp','ivk2','ivp2','fo','act','t','goal','fa','fu','dm','dob','adm','ga','ht','pos','muac','kgm',...[0,1,2,3,4,5].map(i=>'fs'+i),'fsum','fpre','rr','sbp','cons','cmp','less','kg2','agd','kg3','strong','pham','rater','tm','kgf','kgd','who','fin','pv1','pv2','hr2','hr3','muac7',...[1,2,3,4,5,6,7].map(i=>'ri'+i),...['unit', 'wcat', 'wlk', 'icat', 'ilk', 'ihist', 'iep', 'inu', 'i1m', 'i2', 'i3', 'i5', 'i6', 'ips', 'i7', 'i10', 'i75', 'iv2', 'i12', 'ipn', 'ipl', 'ibi', 'imap', 'igc', 'icr', 'iva', 'irt', 'irf', 'ikg', 'imu', 'ip0', 'ip1', 'ip2', 'ip3', 'ip4', 'ip5', 'iq0', 'iq1', 'iq2', 'iq3', 'iq4', 'iq5']],CHK=['ed','ob','full','np','js','ns','two','full2','deh','rf1','rf2','rf3','rf4','rf5','rf6','nc','kg2ok','kg3ok','inm','iae','irx','ic1','ic2','ic3','ic4','ifn','isp','irs','iko','iaok'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const num=v=>{v=String(v??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(v)?+v:NaN};
@@ -478,6 +478,8 @@ $('s2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.da
 $('padd').onclick=()=>{const n=sel.x.n,g=num(sel.g)*sel.f,q=docEdit,L=E(),rf=()=>q?docDone(q):mom(),back=f=>()=>{const M=q?docDay(q).e:S.e;f(M);rf()};if(sel.i!=null){const i=sel.i,o=L[i];L[i]={...o,g:Math.round(g*10)/10,h:sel.h};shut();rf();toast('Сохранено',back(M=>{M[i]=o}));return}
  add(sel.x,g,sel.h);S.rm={...S.rm,[S.meal]:[n,...(S.rm[S.meal]||[]).filter(x=>x!==n)].slice(0,4)};const i=L.length-1;shut();rf();if(!q){$('foxes').classList.remove('hop');void $('list').offsetWidth;$('foxes').classList.add('hop');fox(true)}toast('Добавлено: '+n,back(M=>{M.splice(i,1)}))};
 $('pdel').onclick=()=>{const i=sel.i,q=docEdit,rf=()=>q?docDone(q):mom(),x=E().splice(i,1)[0];shut();rf();toast('Удалено: '+x.n,()=>{(q?docDay(q).e:S.e).splice(i,0,x);rf()})};
+$('demo').onclick=()=>{const m=S.meal,pick=(m,n,g,h)=>{S.meal=m;add(FOODS.find(x=>x.n===n),g,h)};pick('Завтрак','Каша овсяная на молоке',100);pick('Завтрак','Чай с сахаром (2 ч. л. на стакан)',200);pick('Обед','Суп куриный с вермишелью',150);pick('Обед','Хлеб белый, батон',25);pick('Перекус','Печенье сахарное',48,true);pick('Ужин','Банан',110,true);S.meal=m;mom();toast('Это пример, потом удалите его',()=>{S.e=[];S.d=null;mom()})};
+$('br').onchange=e=>{S.br=e.target.checked;mom()};
 $('oadd').onclick=()=>{const n=$('on').value.trim(),k=num($('ok').value),pr=$('op').value.trim(),p=pr?num(pr):null,er=!n?'Введите название.':!(k<=900)?'Ккал на 100 г: число от 0 до 900.':p!==null&&!(p<=100)?'Белок на 100 г: число от 0 до 100.':all().some(x=>x.n===n)?'Такое название уже есть.':'';$('oerr').hidden=!er;$('oerr').textContent=er;if(er)return;
  S.own.unshift({n,k,p});['on','ok','op'].forEach(i=>$(i).value='');save();sel={x:all()[0],g:'',f:1,h:true};open('pick')};
 // Плотный QR с экрана телефона читается плохо, поэтому длинный дневник отправляют ссылкой.
