@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#8f1d4a",
+  "background_color": "#8ddbea",
+  "theme_color": "#8ddbea",
   "lang": "ru",
   "categories": ["health", "food"],
   "icons": [
